@@ -237,6 +237,16 @@ async function auditRun(chrome, { page, theme, viewport, index }) {
   await waitForSettled(chrome, { expectSystemVisual: page.expectSystemVisual });
   await sleep(150);
 
+  // Freeze finite/infinite CSS animations before axe samples colours. An
+  // `lv-rise` cell at partial opacity would otherwise look like a contrast
+  // failure even though the settled UI is AA-compliant.
+  await chrome.evaluate(`(() => {
+    const style = document.createElement("style");
+    style.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}";
+    document.head.appendChild(style);
+    return true;
+  })()`);
+
   const checks = await pageChecks(chrome);
   const runFindings = [];
 
