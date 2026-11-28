@@ -81,6 +81,14 @@ export const LEARNING_ROUTE_SLUGS: Record<string, string[]> = {
   ],
   "git-github": ["snapshots", "branches", "collaboration"],
   "docker-cicd": ["containers", "compose-production", "pipelines"],
+  "system-design": [
+    "request-lifecycle",
+    "load-balancing",
+    "caching",
+    "database-scaling",
+    "async-queues",
+    "capstone-url-shortener",
+  ],
 };
 
 /**

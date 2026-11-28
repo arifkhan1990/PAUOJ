@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { CareerToolkitSection } from "@/components/learning/career-toolkit-section";
 import { ModuleCard } from "@/components/learning/module-card";
+import { SystemDesignSection } from "@/components/learning/system-design-section";
 import { LearningProgressBar } from "@/components/learning/learning-progress";
 import { TrackStatusLegend } from "@/components/learning/track-status-legend";
 import { buttonVariants } from "@/components/ui/button";
@@ -25,7 +26,7 @@ import { getLearningOverview } from "@/server/services/learning";
 export const metadata: Metadata = {
   title: "Learning tracks",
   description:
-    "Seven code tracks from basic programming to advanced algorithms, two project-driven SQL tracks, and two free career-toolkit modules for Git/GitHub and Docker/CI-CD — concept notes, guided practice and timed checkpoints.",
+    "Seven code tracks from basic programming to advanced algorithms, two project-driven SQL tracks, a free system-design masterclass, and two free career-toolkit modules for Git/GitHub and Docker/CI-CD — concept notes, guided practice and timed checkpoints.",
 };
 
 export const dynamic = "force-dynamic";
@@ -40,7 +41,7 @@ function trackNumber(order: number) {
 
 /** Toolkit modules read better by name; numbered tracks keep "track 07". */
 function moduleAction(module: LearningModuleSummary, verb: string) {
-  return module.track === "tools"
+  return module.track === "tools" || module.track === "design"
     ? `${verb} ${module.title}`
     : `${verb} track ${trackNumber(module.order)}`;
 }
@@ -227,7 +228,10 @@ export default async function LearnPage() {
 
   const liveTracks = modules.filter((module) => module.status === "LIVE");
   const toolkitModules = modules.filter((module) => module.track === "tools");
-  const mainModules = modules.filter((module) => module.track !== "tools");
+  const designModules = modules.filter((module) => module.track === "design");
+  const mainModules = modules.filter(
+    (module) => module.track !== "tools" && module.track !== "design",
+  );
   const totalTopics = modules.reduce(
     (sum, module) => sum + module.topicCount,
     0,
@@ -306,17 +310,18 @@ export default async function LearnPage() {
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Seven code tracks take you from your first loop to advanced
             algorithms. Two SQL tracks apply the same ideas to a real marketplace
-            database, and two free career-toolkit modules cover the Git and Docker
-            workflows you will use on day one — concept notes, an animated visual
-            explainer, practice and a timed checkpoint in each.
+            database, a free system-design masterclass takes you from one server
+            to millions of users, and two free career-toolkit modules cover the
+            Git and Docker workflows you will use on day one — concept notes, an
+            animated visual explainer, practice and a timed checkpoint in each.
           </p>
           <p
             lang="bn"
             className="mt-2 max-w-2xl text-sm leading-[1.9] text-muted-foreground"
           >
             ধাপে ধাপে শিখুন — প্রতিটি টপিকে কনসেপ্ট নোট, ভিজ্যুয়াল
-            এক্সপ্লেইনার, গাইডেড সমস্যা আর চেকপয়েন্ট। Git ও Docker মডিউল দুটি
-            সম্পূর্ণ ফ্রি।
+            এক্সপ্লেইনার, গাইডেড সমস্যা আর চেকপয়েন্ট। সিস্টেম ডিজাইন
+            মাস্টারক্লাস, Git ও Docker মডিউল সম্পূর্ণ ফ্রি।
           </p>
 
           <HeroActions nextUp={nextUp} signedIn={Boolean(user)} />
@@ -358,6 +363,11 @@ export default async function LearnPage() {
 
       {user ? null : <SignInNote />}
 
+      <SystemDesignSection
+        modules={designModules}
+        signedIn={Boolean(user)}
+      />
+
       <CareerToolkitSection
         modules={toolkitModules}
         signedIn={Boolean(user)}
@@ -378,8 +388,7 @@ export default async function LearnPage() {
             <p className="mt-1 max-w-xl text-sm text-muted-foreground">
               Seven code tracks and two SQL labs, each self-contained. Start at
               track 01 or jump straight to what you need.
-            </p>
-          </div>
+            </p>          </div>
           <TrackStatusLegend />
         </div>
 

@@ -11,6 +11,7 @@ import { module6 } from "./tracks/module-6";
 import { module7 } from "./tracks/module-7";
 import { dockerCicdModule } from "./tools/docker";
 import { gitGithubModule } from "./tools/git";
+import { systemDesignModule } from "./design";
 import {
   advancedSqlModule,
   basicSqlModule,
@@ -28,6 +29,7 @@ export const LEARNING_MODULES: LearningModuleDefinition[] = [
   advancedSqlModule,
   gitGithubModule,
   dockerCicdModule,
+  systemDesignModule,
 ];
 
 export function getLearningModule(

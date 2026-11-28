@@ -36,7 +36,7 @@ const KIND_ICONS: Record<PagerKind, LucideIcon> = {
   track: Layers3,
 };
 
-/** Topic `Topic 03 of 10` / track `Track 02 of 11` progress line + bar. */
+/** Topic `Topic 03 of 10` / track `Track 02 of 12` progress line + bar. */
 function PagerProgress({
   label,
   position,

@@ -4,6 +4,7 @@ import { module1Visuals } from "./module-1";
 import { module2Visuals } from "./module-2";
 import { module3Visuals } from "./module-3";
 import { module4Visuals } from "./module-4";
+import { systemDesignVisuals } from "./system-design";
 import { toolsVisuals } from "./tools";
 
 /**
@@ -18,4 +19,5 @@ export const FOUNDATION_VISUALS: Record<string, LessonVisualConfig> = {
   ...module3Visuals,
   ...module4Visuals,
   ...toolsVisuals,
+  ...systemDesignVisuals,
 };

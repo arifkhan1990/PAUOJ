@@ -42,7 +42,11 @@ export function moduleUnlock(
   definition: LearningModuleDefinition,
   badges: Set<string>,
 ): ModuleUnlock {
-  if (definition.track === "sql" || definition.track === "tools") {
+  if (
+    definition.track === "sql" ||
+    definition.track === "tools" ||
+    definition.track === "design"
+  ) {
     return { locked: false, unlockHint: null };
   }
   const ordered = orderedModules();
@@ -72,6 +76,7 @@ export async function unlockFor(
   if (
     definition.track === "sql" ||
     definition.track === "tools" ||
+    definition.track === "design" ||
     definition.order <= 1
   ) {
     return { locked: false, unlockHint: null };

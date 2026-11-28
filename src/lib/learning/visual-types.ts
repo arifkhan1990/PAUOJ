@@ -22,7 +22,8 @@ export type LessonVisualKind =
   | "sql"
   | "git"
   | "docker"
-  | "pipeline";
+  | "pipeline"
+  | "system";
 
 export type LessonVisualStep = {
   /** Short imperative idea, e.g. "শর্ত চেক" or "mid খুঁজে বের করো". */
@@ -38,6 +39,25 @@ export type LessonVisualData = {
   labels?: string[];
   /** Graph/tree edges as indexes into `labels`. */
   edges?: Array<[number, number]>;
+  /**
+   * Architecture nodes for the `system` visual, grouped into tier columns
+   * (tier 0 = closest to the user). Notes are one short line of context.
+   */
+  nodes?: Array<{
+    label: string;
+    role?:
+      | "client"
+      | "edge"
+      | "service"
+      | "cache"
+      | "database"
+      | "queue"
+      | "worker"
+      | "storage"
+      | "monitor";
+    tier?: number;
+    note?: string;
+  }>;
   /**
    * Optional semantic mode for a primitive, e.g. "window", "prefix",
    * "bfs", "dfs", "knapsack", "lcs", "kmp", "join", "window".

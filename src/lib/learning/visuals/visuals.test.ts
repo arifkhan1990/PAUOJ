@@ -23,6 +23,7 @@ const KINDS = new Set<LessonVisualKind>([
   "git",
   "docker",
   "pipeline",
+  "system",
 ]);
 
 const FORBIDDEN_COPY = [

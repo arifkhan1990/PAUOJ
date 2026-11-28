@@ -148,7 +148,11 @@ function trackPagerItem(
   eyebrow: PagerEyebrow,
 ): TrackPagerItem {
   const prefix =
-    module.track === "tools" ? "Career toolkit" : `Track ${pad(module.order)}`;
+    module.track === "tools"
+      ? "Career toolkit"
+      : module.track === "design"
+        ? "Master class"
+        : `Track ${pad(module.order)}`;
   return {
     href: `/learn/${module.slug}`,
     eyebrow,

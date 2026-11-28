@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-labelledby="cf-title cf-desc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif">
+  <title id="cf-title">ক্যাশ ফ্লো: HIT, MISS আর TTL</title>
+  <desc id="cf-desc">ক্লায়েন্টের রিকোয়েস্ট API-তে আসে, API আগে Redis ক্যাশে দেখে। HIT হলে ১–৫ মিলিসেকেন্ডে উত্তর ফেরে। MISS হলে PostgreSQL-এ query চলে, তারপর SETEX দিয়ে TTL ৬০ সেকেন্ডের ক্যাশে রাখা হয়। নিচে hit rate আর DB-তে যাওয়ার হার দেখানো হয়েছে।</desc>
+  <defs>
+    <marker id="cf-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="cf-arrow-hit" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#059669"/>
+    </marker>
+    <marker id="cf-arrow-miss" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="420" fill="#fbf8f2"/>
+  <rect x="0" y="0" width="1000" height="420" fill="#ffffff" opacity="0.35"/>
+
+  <text x="36" y="46" font-size="26" font-weight="700" fill="#0f172a">দ্রুত উত্তর, কম লোড</text>
+  <text x="36" y="74" font-size="15" fill="#64748b">ক্যাশে HIT হলে ১–৫ms, MISS হলে ডেটাবেস — hit rate-ই আসল হিসাব</text>
+  <rect x="826" y="28" width="138" height="30" rx="15" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="895" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#047857" letter-spacing="1">CACHE ASIDE</text>
+
+  <rect x="36" y="176" width="126" height="78" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="46" y="186" width="4" height="58" rx="2" fill="#94a3b8"/>
+  <text x="62" y="204" font-size="16" font-weight="700" fill="#0f172a">client</text>
+  <text x="62" y="226" font-size="14" fill="#64748b">fare poll</text>
+  <text x="62" y="245" font-size="14" font-weight="600" fill="#475569">প্রতি ২s</text>
+
+  <line x1="162" y1="215" x2="218" y2="215" stroke="#2563eb" stroke-width="3" stroke-linecap="round" marker-end="url(#cf-arrow)"/>
+  <circle cx="190" cy="198" r="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="190" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">১</text>
+
+  <rect x="220" y="176" width="130" height="78" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="230" y="186" width="4" height="58" rx="2" fill="#2563eb"/>
+  <text x="246" y="204" font-size="16" font-weight="700" fill="#0f172a">API</text>
+  <text x="246" y="226" font-size="14" fill="#64748b">cache-aside</text>
+  <text x="246" y="245" font-size="14" font-weight="600" fill="#1d4ed8">GET fare:123</text>
+
+  <path d="M350 205 L385 205 L385 107 L438 107" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" marker-end="url(#cf-arrow)"/>
+  <circle cx="385" cy="164" r="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="385" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">২</text>
+  <text x="366" y="152" font-size="14" font-weight="600" fill="#1d4ed8">GET</text>
+
+  <path d="M350 228 L385 228 L385 325 L438 325" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" marker-end="url(#cf-arrow-miss)"/>
+  <circle cx="385" cy="274" r="12" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="385" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">৩</text>
+  <text x="432" y="268" font-size="14" font-weight="600" fill="#b45309">MISS</text>
+
+  <rect x="440" y="64" width="190" height="86" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="450" y="74" width="4" height="66" rx="2" fill="#10b981"/>
+  <text x="466" y="92" font-size="16" font-weight="700" fill="#0f172a">Redis cache</text>
+  <rect x="560" y="76" width="56" height="24" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="588" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">HIT</text>
+  <text x="466" y="115" font-size="14" fill="#64748b">TTL 60s · key fare:123</text>
+  <text x="466" y="137" font-size="14" font-weight="600" fill="#047857">১–৫ms</text>
+
+  <rect x="440" y="282" width="190" height="86" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="450" y="292" width="4" height="66" rx="2" fill="#0d9488"/>
+  <text x="466" y="310" font-size="16" font-weight="700" fill="#0f172a">PostgreSQL</text>
+  <rect x="560" y="294" width="60" height="24" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="590" y="311" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">MISS</text>
+  <text x="466" y="333" font-size="14" fill="#64748b">indexed query · ৫–৫০০ms</text>
+  <text x="466" y="355" font-size="14" font-weight="600" fill="#0f766e">তারপর SETEX + TTL</text>
+
+  <path d="M440 300 L420 300 L420 130 L438 130" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#cf-arrow-miss)"/>
+  <text x="438" y="205" text-anchor="middle" font-size="14" font-weight="600" fill="#b45309" transform="rotate(-90 438 205)">SETEX TTL</text>
+
+  <path d="M630 107 L730 107 L730 198 L758 198" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" marker-end="url(#cf-arrow-hit)"/>
+  <circle cx="704" cy="100" r="12" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="704" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">৪</text>
+  <text x="742" y="94" font-size="14" font-weight="700" fill="#047857">HIT</text>
+
+  <path d="M630 325 L750 325 L750 240 L758 240" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" marker-end="url(#cf-arrow-miss)"/>
+  <circle cx="700" cy="318" r="12" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="700" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">৫</text>
+  <text x="742" y="318" font-size="14" font-weight="700" fill="#b45309">MISS</text>
+
+  <rect x="760" y="176" width="204" height="86" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="776" y="200" font-size="16" font-weight="700" fill="#0f172a">response 200</text>
+  <text x="776" y="222" font-size="14" fill="#64748b">p95: ২.১s → ৪২০ms</text>
+  <text x="776" y="244" font-size="14" font-weight="600" fill="#475569">stampede হলে lock</text>
+
+  <rect x="36" y="382" width="928" height="28" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="402" font-size="14" fill="#475569">TTL 60s শেষ হলে key নিজেই মুছে যায় · hit rate 92% · DB-তে যায় মাত্র ৮%</text>
+  <text x="948" y="402" text-anchor="end" font-size="14" font-weight="700" fill="#047857">single-flight lock</text>
+</svg>

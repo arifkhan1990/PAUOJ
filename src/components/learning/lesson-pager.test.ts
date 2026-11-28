@@ -80,7 +80,7 @@ describe("TrackPager", () => {
     );
 
     expect(html).toContain('aria-label="Track navigation"');
-    expect(html).toContain("Track 06 of 11");
+    expect(html).toContain("Track 06 of 12");
     expect(html).toContain("Dynamic Programming");
     expect(html).toContain("Advanced Algorithms");
     expect(html).toContain('href="/learn/dynamic-programming"');

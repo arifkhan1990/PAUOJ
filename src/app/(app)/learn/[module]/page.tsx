@@ -16,6 +16,7 @@ import { TopicCard } from "@/components/learning/topic-card";
 import { LessonVisual } from "@/components/learning/visuals/lesson-visual";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { getLearningModule as getLearningModuleDefinition } from "@/lib/learning/modules";
+import { isMasterclassTrack, isWorkshopTrack } from "@/lib/learning/types";
 import { purchasePriceBdt } from "@/lib/learning/payments";
 import { getLessonVisual } from "@/lib/learning/visuals";
 import { getCurrentUser } from "@/server/auth/session";
@@ -50,7 +51,8 @@ export default async function LearningModulePage({
   if (!track) notFound();
 
   const isLive = track.status === "LIVE";
-  const isTools = track.track === "tools";
+  const isTools = isWorkshopTrack(track.track);
+  const isDesign = isMasterclassTrack(track.track);
   const firstTopic = definition.topics[0] ?? null;
   const featuredVisual = firstTopic
     ? getLessonVisual(moduleSlug, firstTopic.slug)
@@ -165,9 +167,11 @@ export default async function LearningModulePage({
         <SectionHeading
           title="How this track works"
           description={
-            isTools
-              ? "Five steps from the problem story to the timed checkpoint and discussion."
-              : "Five steps from the first concept note to the timed checkpoint."
+            isDesign
+              ? "Six production stories, from a slow request to a full URL-shortener design."
+              : isTools
+                ? "Five steps from the problem story to the timed checkpoint and discussion."
+                : "Five steps from the first concept note to the timed checkpoint."
           }
         />
         <LearningSteps
@@ -215,9 +219,11 @@ export default async function LearningModulePage({
           description={
             !isLive
               ? "The published outline — concept notes and problem sets are being authored."
-              : isTools
-                ? "Work through them in order — each topic starts with a story, then guided drills and solo drills."
-                : "Work through them in order — each topic has a concept note, guided problems and tiered practice."
+              : isDesign
+                ? "Work through them in order — each topic starts with a production incident, a visual story, guided drills and one solo design drill."
+                : isTools
+                  ? "Work through them in order — each topic starts with a story, then guided drills and solo drills."
+                  : "Work through them in order — each topic has a concept note, guided problems and tiered practice."
           }
         />
         <ul role="list" className="mt-4 grid gap-2.5">

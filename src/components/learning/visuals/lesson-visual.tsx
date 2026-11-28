@@ -14,6 +14,7 @@ import { SortVisual } from "./sort-visual";
 import { SqlVisual } from "./sql-visual";
 import { StackVisual } from "./stack-visual";
 import { StringVisual } from "./string-visual";
+import { SystemVisual } from "./system-visual";
 import { TreeVisual } from "./tree-visual";
 
 /**
@@ -61,6 +62,8 @@ export function LessonVisual({
       return <DockerVisual config={config} compact={compact} />;
     case "pipeline":
       return <PipelineVisual config={config} compact={compact} />;
+    case "system":
+      return <SystemVisual config={config} compact={compact} />;
     default:
       return null;
   }

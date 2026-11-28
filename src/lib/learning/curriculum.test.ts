@@ -14,11 +14,14 @@ function refs(module: (typeof LEARNING_MODULES)[number]): string[] {
 }
 
 const CORE_MODULES = LEARNING_MODULES.filter(
-  (module) => module.track !== "sql" && module.track !== "tools",
+  (module) => module.track === "core" || module.track === undefined,
 );
 const SQL_MODULES = LEARNING_MODULES.filter((module) => module.track === "sql");
 const TOOL_MODULES = LEARNING_MODULES.filter(
   (module) => module.track === "tools",
+);
+const DESIGN_MODULES = LEARNING_MODULES.filter(
+  (module) => module.track === "design",
 );
 
 describe("learning curriculum shape", () => {
@@ -84,6 +87,31 @@ describe("learning curriculum shape", () => {
         ) + 3;
       expect(unique.size).toBe(expected);
     }
+  });
+
+  it("ships one free system-design masterclass with six story topics", () => {
+    expect(DESIGN_MODULES).toHaveLength(1);
+    const track = DESIGN_MODULES[0];
+    expect(track.slug).toBe("system-design");
+    expect(track.order).toBe(12);
+    expect(track.status).toBe("LIVE");
+    expect(track.practiceTier).toBe("WORKSHOP");
+    expect(requiresPurchase(track.slug)).toBe(false);
+    expect(track.diagram?.src).toBe("/learning/system-design.svg");
+    expect(track.topics).toHaveLength(6);
+    expect(track.checkpoint?.problemSlugs).toHaveLength(3);
+    expect(track.checkpoint?.durationMinutes).toBe(45);
+
+    for (const topic of track.topics) {
+      expect(topic.guidedProblemSlugs).toHaveLength(2);
+      expect(topic.extraProblemSlugs).toHaveLength(1);
+      expect(topic.practiceProblemSlugs.easy).toHaveLength(0);
+      expect(topic.practiceProblemSlugs.medium).toHaveLength(0);
+      expect(topic.practiceProblemSlugs.hard).toHaveLength(0);
+      expect(topic.concept.length).toBeGreaterThan(2_500);
+    }
+
+    expect(new Set(refs(track)).size).toBe(track.topics.length * 3 + 3);
   });
 
   it("ships two free career-toolkit workshop tracks", () => {

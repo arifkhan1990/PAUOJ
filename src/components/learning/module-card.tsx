@@ -11,6 +11,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { LearningModuleSummary } from "@/lib/learning/types";
+import { isMasterclassTrack, isWorkshopTrack } from "@/lib/learning/types";
 import { cn } from "@/lib/utils";
 import { purchasePriceBdt } from "@/lib/learning/payments";
 import { LearningProgressBar } from "./learning-progress";
@@ -19,8 +20,8 @@ type TrackState = "live" | "locked" | "planned" | "premium";
 
 function trackState(module: LearningModuleSummary): TrackState {
   if (module.status === "PLANNED") return "planned";
-  // Toolkit modules are free by definition; never render lock or paywall UI.
-  if (module.track === "tools") return "live";
+  // Workshop and masterclass modules are free by definition; never render lock or paywall UI.
+  if (isWorkshopTrack(module.track)) return "live";
   if (module.paywalled) return "premium";
   return module.locked ? "locked" : "live";
 }
@@ -85,7 +86,7 @@ function BadgeChip({ module }: { module: LearningModuleSummary }) {
   return (
     <Badge variant="outline" className="text-muted-foreground">
       <Award className="size-3 opacity-60" aria-hidden="true" />
-      {module.track === "tools"
+      {isWorkshopTrack(module.track)
         ? "Badge at checkpoint"
         : module.status === "PLANNED"
           ? "Badge at launch"
@@ -102,7 +103,8 @@ export function ModuleCard({
   signedIn: boolean;
 }) {
   const state = trackState(module);
-  const isTools = module.track === "tools";
+  const isTools = isWorkshopTrack(module.track);
+  const isDesign = isMasterclassTrack(module.track);
   const trackNumber = String(module.order).padStart(2, "0");
   const isComplete =
     module.progress.total > 0 &&
@@ -117,11 +119,13 @@ export function ModuleCard({
           : module.progress.solved > 0
             ? "Resume"
             : "Open";
-  const openLabel = isTools
-    ? `Open career toolkit module: ${module.title}`
-    : `Open track ${module.order}: ${module.title}${
-        state === "locked" ? " (locked)" : ""
-      }`;
+  const openLabel = isDesign
+    ? `Open master class: ${module.title}`
+    : isTools
+      ? `Open career toolkit module: ${module.title}`
+      : `Open track ${module.order}: ${module.title}${
+          state === "locked" ? " (locked)" : ""
+        }`;
 
   return (
     <li className="group relative">
@@ -165,7 +169,7 @@ export function ModuleCard({
 
           {isTools ? (
             <p className="mt-4 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-              Career toolkit
+              {isDesign ? "Master class" : "Career toolkit"}
             </p>
           ) : null}
           <h3
@@ -175,7 +179,12 @@ export function ModuleCard({
             )}
           >
             <span className="sr-only">
-              {isTools ? "Career toolkit module" : `Track ${module.order}`}:{" "}
+              {isDesign
+                ? "Master class"
+                : isTools
+                  ? "Career toolkit module"
+                  : `Track ${module.order}`}
+              :{" "}
             </span>
             {module.title}
           </h3>

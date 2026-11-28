@@ -23,6 +23,7 @@ import { LessonToc, type LessonTocItem } from "@/features/learning/lesson-toc";
 import { LessonSocial } from "@/features/learning/lesson-social";
 import { getLearningModule as getLearningModuleDefinition } from "@/lib/learning/modules";
 import { purchasePriceBdt } from "@/lib/learning/payments";
+import { isMasterclassTrack, isWorkshopTrack } from "@/lib/learning/types";
 import { getLessonVisual } from "@/lib/learning/visuals";
 import {
   extractMarkdownHeadings,
@@ -136,16 +137,17 @@ export default async function LearningTopicPage({
     extractMarkdownHeadings(topic.concept, "concept"),
   );
 
-  const isTools = definition.track === "tools";
+  const isTools = isWorkshopTrack(definition.track);
+  const isDesign = isMasterclassTrack(definition.track);
   const isSql = definition.track === "sql";
   const visual = getLessonVisual(moduleSlug, topicSlug);
   const labels = isTools
     ? {
         concept: "Story & concept",
         visual: "Visual story",
-        guided: "Guided drills",
+        guided: isDesign ? "Guided design drills" : "Guided drills",
         tiered: "Tiered practice",
-        extra: "Solo drills",
+        extra: isDesign ? "Solo design drills" : "Solo drills",
       }
     : {
         concept: "Concept note",
@@ -256,9 +258,11 @@ export default async function LearningTopicPage({
               id="concept"
               title={labels.concept}
               description={
-                isTools
-                  ? "Start with the situation, then the idea that makes the tools click."
-                  : "Read this first; it sets up the mental model for the problems."
+                isDesign
+                  ? "Start with the production incident, then the design decision that fixes it."
+                  : isTools
+                    ? "Start with the situation, then the idea that makes the tools click."
+                    : "Read this first; it sets up the mental model for the problems."
               }
             >
               {isSql && !isPlanned ? (
@@ -294,14 +298,15 @@ export default async function LearningTopicPage({
                 id="guided"
                 title={labels.guided}
                 description={
-                  isTools
-                    ? "Follow the walkthrough with the solution in view."
-                    : "Warm up with worked, story-driven problems."
+                  isDesign
+                    ? "Walk through a solved design drill before you try one alone."
+                    : isTools
+                      ? "Follow the walkthrough with the solution in view."
+                      : "Warm up with worked, story-driven problems."
                 }
               >
                 <ProblemGroup
-                  title={isTools ? "Worked examples" : "Guided problems"}
-                  problems={topic.guided}
+                  title={isTools ? "Worked examples" : "Guided problems"}                  problems={topic.guided}
                   emptyText="Guided problems are in production."
                 />
               </LearningSection>
@@ -335,9 +340,11 @@ export default async function LearningTopicPage({
                 id="extra"
                 title={labels.extra}
                 description={
-                  isTools
-                    ? "Now repeat the workflow on your own."
-                    : "Try these without hints before moving on."
+                  isDesign
+                    ? "Now defend a design choice without the walkthrough."
+                    : isTools
+                      ? "Now repeat the workflow on your own."
+                      : "Try these without hints before moving on."
                 }
               >
                 <ProblemGroup

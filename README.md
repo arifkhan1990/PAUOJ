@@ -45,13 +45,18 @@ progress. `PAU-OJ-Design/` is the design reference; this is the working judge.
   contests, showing current and peak rating, contest count and last change, with tier filters,
   rating/peak/contests sorting and Codeforces-style tier-coloured handles. Both boards support
   search, institution/country filters, page sizes and global ranks that filters never renumber.
-- **Learning tracks** — a nine-track curriculum at `/learn` (seven algorithm tracks plus two
-  project-driven SQL labs) with Bangla concept notes, professional concept-map diagrams, guided
+- **Learning tracks** — a ten-track curriculum at `/learn` (seven algorithm tracks plus two
+  project-driven SQL labs plus a free system-design masterclass) with Bangla concept notes,
+  professional concept-map diagrams, guided
   problems, tiered practice, extra self-try problems and timed checkpoint badges. Algorithm
   tracks unlock sequentially, and earned/locked badges appear on the profile. Two **free career
   toolkit** modules — Git & GitHub and Docker & CI/CD — teach the workflows a junior engineer uses
   on day one with story-driven notes, hands-on terminal labs, guided/solo drills and a timed
-  checkpoint. They never require a purchase or a previous badge. Every topic also opens a
+  checkpoint. They never require a purchase or a previous badge. The free **System Design
+  Masterclass** follows নুসরাত at a Dhaka ride-sharing startup through six production stories
+  (request lifecycle, load balancing, caching, database scaling, async queues and a URL-shortener
+  capstone), with animated architecture visuals, example diagrams, code, 21 judge drills and a
+  three-problem checkpoint. Every topic also opens a
   **visual explainer** — a small animated SVG/CSS diagram that shows the mental model before the
   text, with a visible step list and a reduced-motion fallback.
 - **Study plans and daily practice** — sectioned, level-tagged plans with estimated duration,
@@ -391,6 +396,7 @@ pnpm typecheck
 pnpm test
 pnpm learning:check
 pnpm learning:audit
+pnpm a11y:system-design   # app running on :3000; axe WCAG A/AA + contrast
 pnpm build
 pnpm build:worker
 curl http://localhost:3000/health
@@ -447,7 +453,9 @@ Runbook: [deploy/README.md](deploy/README.md). Guide: [docs/deployment.md](docs/
   3-easy / 3-medium / 2-hard practice tier plus two or three extra problems. The two free
   career-toolkit modules add three workshop topics each, with two guided and two solo drills per
   topic and a three-problem checkpoint; their lessons are story-driven and their terminal labs
-  run on the learner's own machine, not inside the judge. The SQL tracks share
+  run on the learner's own machine, not inside the judge. The free **System Design Masterclass**
+  adds six workshop topics with two guided and one solo drill each, 21 judge problems and a
+  URL-shortener capstone checkpoint. The SQL tracks share
   `/learn/sql/project`, an industry-project dossier with seven squads, 23 work
   tickets, a 19-table data dictionary, metric definitions, a handover checklist
   and a downloadable SQLite fixture. Every lesson has previous/next navigation

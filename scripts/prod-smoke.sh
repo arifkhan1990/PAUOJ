@@ -66,6 +66,13 @@ note "$(grep -q 'Discussion' "$TMP_DIR/body" && echo 1 || echo 0)" "lesson discu
 status /learn >/dev/null
 note "$(grep -q 'Learning tracks' "$TMP_DIR/body" && echo 1 || echo 0)" "learning index rendered"
 
+code="$(status /learn/system-design)"
+note "$([ "$code" = 200 ] && grep -q 'System Design Masterclass' "$TMP_DIR/body" && echo 1 || echo 0)" "system design module rendered" "$code"
+code="$(status /learn/system-design/caching)"
+note "$([ "$code" = 200 ] && grep -q 'Fast Answers, Less Load' "$TMP_DIR/body" && echo 1 || echo 0)" "system design topic rendered" "$code"
+code="$(status /learning/system-design/cache-flow.svg)"
+note "$([ "$code" = 200 ] && grep -q '<svg' "$TMP_DIR/body" && echo 1 || echo 0)" "system design diagram served" "$code"
+
 status /problems >/dev/null
 note "$(grep -q 'Show all' "$TMP_DIR/body" && echo 1 || echo 0)" "tag filter rendered"
 note "$(grep -q 'aria-label="Open announcements and upcoming contests"' "$TMP_DIR/body" && echo 1 || echo 0)" "guest notification bell rendered"

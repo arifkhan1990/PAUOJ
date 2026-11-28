@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-labelledby="q-title q-desc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif">
+  <title id="q-title">অ্যাসিংক কিউ: retry আর dead-letter queue</title>
+  <desc id="q-desc">API দ্রুত 200 ফিরিয়ে কাজ কিউতে ফেলে। দুটো worker jobs টেনে নেয়, সফল হলে email যায়। fail হলে exponential backoff-এ আবার কিউতে ফেরে, আর তিনবার fail করার পরে job dead-letter queue-তে জমা থাকে।</desc>
+  <defs>
+    <marker id="q-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="q-arrow-retry" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#f59e0b"/>
+    </marker>
+    <marker id="q-arrow-dlq" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="q-arrow-ok" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="420" fill="#fbf8f2"/>
+  <rect x="0" y="0" width="1000" height="420" fill="#ffffff" opacity="0.35"/>
+
+  <text x="36" y="46" font-size="26" font-weight="700" fill="#0f172a">পরে করো, হারিও না</text>
+  <text x="36" y="74" font-size="15" fill="#64748b">ধীর কাজ কিউতে সরালে ইউজার দ্রুত উত্তর পায়</text>
+  <rect x="796" y="28" width="168" height="30" rx="15" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="880" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309" letter-spacing="1">ASYNC QUEUE</text>
+
+  <rect x="36" y="170" width="130" height="80" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="46" y="180" width="4" height="60" rx="2" fill="#2563eb"/>
+  <text x="62" y="200" font-size="16" font-weight="700" fill="#0f172a">API</text>
+  <text x="62" y="222" font-size="14" fill="#64748b">booking</text>
+  <text x="62" y="242" font-size="14" font-weight="600" fill="#047857">২ms-এ 200</text>
+
+  <line x1="166" y1="210" x2="228" y2="210" stroke="#2563eb" stroke-width="3" stroke-linecap="round" marker-end="url(#q-arrow)"/>
+  <circle cx="196" cy="192" r="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="196" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">১</text>
+
+  <rect x="230" y="156" width="180" height="104" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="246" y="178" font-size="16" font-weight="700" fill="#0f172a">email queue</text>
+  <text x="246" y="196" font-size="14" fill="#b45309">at-least-once</text>
+  <rect x="246" y="204" width="148" height="16" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="254" y="216" font-size="14" fill="#78350f">job #1042 · email</text>
+  <rect x="246" y="224" width="148" height="16" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="254" y="236" font-size="14" fill="#78350f">job #1043 · invoice</text>
+  <rect x="246" y="244" width="148" height="16" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="254" y="256" font-size="14" fill="#78350f">job #1044 · analytics</text>
+
+  <path d="M410 190 C450 190 448 106 484 106" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" marker-end="url(#q-arrow)"/>
+  <circle cx="452" cy="146" r="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="452" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">২</text>
+
+  <path d="M410 226 L484 226" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" marker-end="url(#q-arrow)"/>
+  <circle cx="448" cy="244" r="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="448" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">৩</text>
+
+  <rect x="486" y="64" width="170" height="84" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="502" y="90" font-size="16" font-weight="700" fill="#0f172a">worker-1</text>
+  <text x="502" y="112" font-size="14" fill="#64748b">concurrency 10</text>
+  <text x="502" y="133" font-size="14" fill="#64748b">idempotent</text>
+
+  <rect x="486" y="188" width="170" height="84" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="502" y="214" font-size="16" font-weight="700" fill="#0f172a">worker-2</text>
+  <text x="502" y="236" font-size="14" fill="#64748b">concurrency 10</text>
+  <text x="502" y="257" font-size="14" fill="#64748b">idempotent</text>
+
+  <path d="M656 106 L738 106" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" marker-end="url(#q-arrow-ok)"/>
+  <circle cx="696" cy="88" r="12" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="696" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">৪</text>
+
+  <path d="M656 230 L700 230 L700 148 L738 148" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" marker-end="url(#q-arrow-ok)"/>
+
+  <rect x="740" y="64" width="200" height="84" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="756" y="90" font-size="16" font-weight="700" fill="#065f46">email sent</text>
+  <text x="756" y="112" font-size="14" fill="#047857">১s-এ batch শেষ</text>
+  <text x="756" y="133" font-size="14" fill="#475569">analytics-ও আলাদা job</text>
+
+  <path d="M486 252 C400 326 356 326 326 262" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#q-arrow-retry)"/>
+  <circle cx="404" cy="312" r="12" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="404" y="317" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">৫</text>
+  <text x="250" y="362" font-size="14" font-weight="600" fill="#b45309">fail হলে backoff: ১s → ২s → ৪s + jitter</text>
+
+  <path d="M656 250 C710 270 700 316 738 320" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#q-arrow-dlq)"/>
+  <text x="672" y="292" font-size="14" font-weight="600" fill="#b91c1c">৩ fail</text>
+
+  <rect x="740" y="280" width="200" height="84" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="756" y="306" font-size="16" font-weight="700" fill="#7f1d1d">receipt DLQ</text>
+  <text x="756" y="328" font-size="14" fill="#b91c1c">৩ retry-র পরে</text>
+  <text x="756" y="349" font-size="14" fill="#64748b">হারায় না, হাতে দেখো</text>
+
+  <rect x="36" y="382" width="928" height="28" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="402" font-size="14" fill="#475569">at-least-once মানে job একবারের বেশি চলতে পারে · idempotency key দিয়ে ঠিক রাখো</text>
+  <text x="948" y="402" text-anchor="end" font-size="14" font-weight="700" fill="#047857">worker বাড়াও, কাজ হারিও না</text>
+</svg>

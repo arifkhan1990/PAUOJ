@@ -15,6 +15,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { LearningModuleView, LearningTopicView } from "@/lib/learning/types";
+import { isMasterclassTrack, isWorkshopTrack } from "@/lib/learning/types";
 import { cn } from "@/lib/utils";
 import { SqlQueryPipeline } from "./sql-query-pipeline";
 import { SqlProjectLink } from "./sql-project/sql-project-link";
@@ -29,8 +30,10 @@ type Outcome = { title: string; detail?: string };
 function pickOutcomeTopics(
   topics: LearningTopicView[],
   sql: boolean,
+  masterclass: boolean,
 ): LearningTopicView[] {
   if (topics.length === 0) return [];
+  if (masterclass) return topics;
   if (!sql) return topics.slice(0, 4);
   // SQL tracks run long: show the first and last topic, then the six SQL
   // capabilities below instead of listing a dozen near-identical summaries.
@@ -44,6 +47,14 @@ function prerequisitesFor(module: LearningModuleView, sql: boolean): string[] {
       "আগে SQL জানার দরকার নেই; শূন্য থেকে শুরু",
       "টেবিল/কলামের ইংরেজি নাম আর সাধারণ গণিত",
       "প্রতিদিন ৩০–৪৫ মিনিট অনুশীলনের সময়",
+    ];
+  }
+  if (module.track === "design") {
+    return [
+      "একটি কম্পিউটার ও ব্রাউজার—আলাদা ডিজাইন টুল লাগবে না",
+      "বেসিক প্রোগ্রামিং, HTTP আর SQL-এর সাধারণ ধারণা",
+      "প্রতিদিন ৪৫–৬০ মিনিট পড়া ও সাদা কাগজে ডিজাইন আঁকার সময়",
+      "একটা ক্যালকুলেটর বা নোটপ্যাড—napkin math-এর জন্য",
     ];
   }
   if (module.track === "tools") {
@@ -69,13 +80,17 @@ function brief(module: LearningModuleView): string {
 
 function learningSteps(module: LearningModuleView, sql: boolean) {
   const checkpoint = module.checkpoint;
+  const workshop = isWorkshopTrack(module.track);
+  const masterclass = isMasterclassTrack(module.track);
   return [
     {
       icon: BookOpen,
-      title: sql ? "কনসেপ্ট, প্রশ্ন দিয়ে" : "ধারণা",
+      title: sql ? "কনসেপ্ট, প্রশ্ন দিয়ে" : masterclass ? "গল্প, তারপর ধারণা" : "ধারণা",
       detail: sql
         ? "প্রথমে বাস্তব প্রশ্ন, তারপর সেই প্রশ্নের query ব্যাখ্যা।"
-        : "কেন দরকার আর কীভাবে কাজ করে—উদাহরণসহ পড়ো।",
+        : masterclass
+          ? "প্রথমে প্রোডাকশনের ঘটনা, তারপর সিদ্ধান্ত আর ট্রেড-অফ।"
+          : "কেন দরকার আর কীভাবে কাজ করে—উদাহরণসহ পড়ো।",
     },
     {
       icon: Compass,
@@ -84,8 +99,12 @@ function learningSteps(module: LearningModuleView, sql: boolean) {
     },
     {
       icon: Dumbbell,
-      title: "প্র্যাকটিস",
-      detail: "নিজে চেষ্টা করো—সহজ থেকে কঠিন ক্রমে।",
+      title: masterclass ? "ডিজাইন ড্রিল" : "প্র্যাকটিস",
+      detail: workshop
+        ? masterclass
+          ? "নিজে একটা ডিজাইন সিদ্ধান্ত নাও, তারপর যুক্তি দিয়ে ডিফেন্ড করো।"
+          : "একই ওয়ার্কফ্লো নিজে একবার দোহরাও।"
+        : "নিজে চেষ্টা করো—সহজ থেকে কঠিন ক্রমে।",
     },
     {
       icon: Flag,
@@ -138,9 +157,11 @@ export function CourseOverview({
       topic.practice.hard.length,
     0,
   );
-  const derivedOutcomes: Outcome[] = pickOutcomeTopics(module.topics, sql).map(
-    (topic) => ({ title: topic.titleBn, detail: topic.summary }),
-  );
+  const derivedOutcomes: Outcome[] = pickOutcomeTopics(
+    module.topics,
+    sql,
+    isMasterclassTrack(module.track),
+  ).map((topic) => ({ title: topic.titleBn, detail: topic.summary }));
   const outcomes = [...derivedOutcomes, ...(sql ? SQL_OUTCOMES : [])];
   const steps = learningSteps(module, sql);
   const prerequisites = prerequisitesFor(module, sql);

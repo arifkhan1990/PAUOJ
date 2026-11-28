@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { LearningModuleView } from "@/lib/learning/types";
+import { isMasterclassTrack, isWorkshopTrack } from "@/lib/learning/types";
 import { cn } from "@/lib/utils";
 import { LearningProgressBar } from "./learning-progress";
 
@@ -41,7 +42,8 @@ function TrackBreadcrumb({ label }: { label: string }) {
 
 function StatusChips({ module }: { module: LearningModuleView }) {
   const isLive = module.status === "LIVE";
-  const isTools = module.track === "tools";
+  const isTools = isWorkshopTrack(module.track);
+  const isDesign = isMasterclassTrack(module.track);
   const locked = isLive && module.locked && !isTools;
 
   return (
@@ -50,7 +52,7 @@ function StatusChips({ module }: { module: LearningModuleView }) {
         isTools ? (
           <Badge variant="success">
             <Sparkles className="size-3" aria-hidden="true" />
-            Free
+            {isDesign ? "Free master class" : "Free"}
           </Badge>
         ) : locked ? (
           <Badge variant="muted">
@@ -138,7 +140,7 @@ function ProgressPanel({ module }: { module: LearningModuleView }) {
           </>
         ) : (
           <>
-            {module.track === "tools" ? (
+            {isWorkshopTrack(module.track) ? (
               <Award className="size-3.5 opacity-60" aria-hidden="true" />
             ) : (
               <LockKeyhole className="size-3.5" aria-hidden="true" />
@@ -211,7 +213,11 @@ function TrackIdentity({
             dormant ? "text-muted-foreground" : "text-primary",
           )}
         >
-          {module.track === "tools" ? "Career toolkit" : "Learning track"}
+          {isMasterclassTrack(module.track)
+            ? "Master class"
+            : module.track === "tools"
+              ? "Career toolkit"
+              : "Learning track"}
         </p>
         <div className="mt-1.5">
           <StatusChips module={module} />
@@ -247,7 +253,8 @@ function TrackCopy({ module }: { module: LearningModuleView }) {
 
 export function ModuleHeader({ module }: { module: LearningModuleView }) {
   const isLive = module.status === "LIVE";
-  const isTools = module.track === "tools";
+  const isTools = isWorkshopTrack(module.track);
+  const isDesign = isMasterclassTrack(module.track);
   const locked = isLive && module.locked && !isTools;
   const dormant = !isLive || locked;
   const trackNumber = String(module.order).padStart(2, "0");
@@ -255,7 +262,13 @@ export function ModuleHeader({ module }: { module: LearningModuleView }) {
   return (
     <header>
       <TrackBreadcrumb
-        label={isTools ? "Career toolkit" : `Track ${trackNumber}`}
+        label={
+          isDesign
+            ? "Master class"
+            : isTools
+              ? "Career toolkit"
+              : `Track ${trackNumber}`
+        }
       />
 
       <div className="relative mt-4 overflow-hidden rounded-2xl border border-border bg-card shadow-xs">

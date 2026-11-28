@@ -130,6 +130,23 @@ const samples: Record<LessonVisualKind, LessonVisualConfig> = {
     steps: STEPS,
     data: { labels: ["lint", "test", "build", "deploy"], variant: "gate" },
   },
+  system: {
+    kind: "system",
+    title: "সিস্টেম",
+    caption: "ক্লায়েন্ট থেকে ডেটাবেস।",
+    steps: STEPS,
+    data: {
+      labels: ["client", "edge", "service", "cache", "database"],
+      variant: "request-path",
+      nodes: [
+        { label: "client", role: "client", tier: 0 },
+        { label: "CDN edge", role: "edge", tier: 1, note: "cache" },
+        { label: "API", role: "service", tier: 2 },
+        { label: "Redis", role: "cache", tier: 3, note: "HIT" },
+        { label: "Postgres", role: "database", tier: 4, note: "MISS" },
+      ],
+    },
+  },
 };
 
 describe("lesson visual registry", () => {

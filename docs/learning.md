@@ -1,7 +1,7 @@
 # Learning tracks
 
 PAU OJ ships a curated curriculum that turns the judge into a study
-path, not only a problem archive. It has three kinds of track:
+path, not only a problem archive. It has four kinds of track:
 
 1. Seven core algorithm tracks, in one sequence:
    1. Basic Programming & Math
@@ -14,6 +14,9 @@ path, not only a problem archive. It has three kinds of track:
 2. Two project-driven SQL labs (Basic and Advanced SQL on ShopSphere).
 3. Two free career-toolkit tracks (Git & GitHub, Docker & CI/CD) that every
    learner can open at any time.
+4. One free system-design masterclass (`system-design`, track 12): six
+   production stories with animated architecture visuals, example diagrams,
+   code and 21 judge drills.
 
 ## How a module works
 
@@ -32,8 +35,10 @@ extra is stored per learner.
 
 Free career-toolkit (`tools`) tracks use the workshop variant: the concept note is
 a longer story with a hands-on lab, and the topic has two guided drills plus two
-solo drills instead of a tiered easy/medium/hard set. The topic page hides empty
-tiered and extra groups rather than showing "in production" placeholders.
+solo drills instead of a tiered easy/medium/hard set. The free system-design
+masterclass (`design`) uses the same workshop shell with two guided and one solo
+drill per topic; the topic page hides empty tiered and extra groups rather than
+showing "in production" placeholders.
 
 ## Sequence and navigation
 
@@ -49,7 +54,8 @@ Every unlocked lesson ends with a previous/next pager:
 - every card shows the target title, Bangla subtitle and `Topic NN of NN`.
 
 Module pages add a previous/next **track** pager after the checkpoint, following
-`LEARNING_MODULES` order (core 1-7, SQL 8-9, career toolkit 10-11). The
+`LEARNING_MODULES` order (core 1-7, SQL 8-9, career toolkit 10-11, design
+masterclass 12). The
 `HashScroll` client component retries the `#checkpoint` scroll while streamed
 module content settles, so checkpoint links land on the card rather than the top
 of the page. The SQL industry-project ticket board sorts its 23 tickets by the
@@ -67,9 +73,11 @@ guided practice. The visual is a small animated SVG/CSS diagram that makes the
 mental model visible before the learner reads the full text. The module page also
 shows a compact preview of the first topic's visual.
 
-- **16 reusable primitives:** `flow`, `complexity`, `bits`, `array`, `stack`,
+- **17 reusable primitives:** `flow`, `complexity`, `bits`, `array`, `stack`,
   `linked`, `hash`, `sort`, `tree`, `graph`, `dp`, `string`, `sql`, `git`,
-  `docker` and `pipeline`.
+  `docker`, `pipeline` and `system`. The `system` primitive uses typed
+  role/tier nodes and seven variants (`request-path`,
+  `load-balance`, `cache`, `replication`, `shard-ring`, `queue`, `capstone`).
 - **Data-driven:** each topic maps to a config with a Bangla title, caption,
   three to five steps and small teaching data (array values, node edges, SQL
   tables, commit lanes, pipeline jobs). There is no per-topic JSX.
@@ -95,16 +103,21 @@ shows a compact preview of the first topic's visual.
 
 ## Current release
 
-**Seven core tracks ship, alongside two SQL labs and two free career-toolkit
-tracks.** The core curriculum contains 34 topics, **430 original problems** and
-**2,750 tests**. Every core topic has the full practice tier: three easy, three
-medium and two hard problems, plus two or three extra problems. Every core track
-ends with a mixed three-problem checkpoint and a module badge. The SQL labs add
-23 topics and 136 project problems, including the DDL/DML script labs. The two
-free toolkit tracks add six workshop
-topics and 30 judge-backed drills; each track ends with its own 45-minute
-checkpoint and badge. The toolkit labs are run on the learner's machine, not in
-the judge.
+**Seven core tracks ship, alongside two SQL labs, two free career-toolkit
+tracks and one free system-design masterclass.** The core curriculum contains
+34 topics, **430 original problems** and **2,750 tests**. Every core topic has
+the full practice tier: three easy, three medium and two hard problems, plus two
+or three extra problems. Every core track ends with a mixed three-problem
+checkpoint and a module badge. The SQL labs add 23 topics and 136 project
+problems, including the DDL/DML script labs. The two free toolkit tracks add six
+workshop topics and 30 judge-backed drills; each track ends with its own
+45-minute checkpoint and badge. The system-design masterclass adds six
+production-story topics and 21 judge-backed drills (105 tests), plus a
+three-problem checkpoint and the Scale Architect badge; its lessons also carry
+six architecture diagrams and a new animated `system` visual. Across the
+non-SQL learning curriculum that is 481 problems and 3,049 test runs; the SQL
+labs add 136 problems. The toolkit labs
+are run on the learner's machine, not in the judge.
 
 Module 1 contains five topics:
 
@@ -293,10 +306,54 @@ Content paths:
 | Problem definitions | `src/server/db/learning/tools/git/`, `src/server/db/learning/tools/docker/` |
 | Module map SVGs | `public/learning/git-github.svg`, `public/learning/docker-cicd.svg` |
 
-The `WORKSHOP` tier requires two guided and two solo problems per topic; the
-validator holds it to the same test, editorial and reference-solution rules as
-the other tracks. Because these tracks are free, `requiresPurchase` stays false
-and `moduleUnlock` bypasses the sequential badge gate for `track === "tools"`.
+The `WORKSHOP` tier requires two guided and at least one solo problem per
+topic; the career-toolkit tracks ship two solo drills and the system-design
+masterclass ships one. The validator holds every topic to the same test,
+editorial and reference-solution rules as the other tracks. Because these
+tracks are free, `requiresPurchase` stays false and `moduleUnlock` bypasses the
+sequential badge gate for `track === "tools"` and `track === "design"`.
+
+## System Design Masterclass (free)
+
+One free `design` track turns the same learning shell into a system-design
+masterclass. It is always open: no purchase, no previous checkpoint, no
+sequential lock. The story follows নুসরাত at **চলো**, a fictional Dhaka
+ride-sharing startup, from a slow Sunday request to a cricket-final traffic
+spike. The teaching style is incident → diagram → numbers → code → trade-off.
+
+- **Request lifecycle** — DNS/TLS/CDN/LB/app/cache/DB hops, p50/p95/p99,
+  Little's Law, napkin math, scale up vs out.
+- **Load balancing** — stateless services, L4 vs L7, round robin / least
+  connections / weighted, health checks, drain, active-standby, token-bucket
+  rate limiting.
+- **Caching** — cache-aside, TTL, invalidation, stampede/single-flight, hot keys,
+  Redis, CDN headers.
+- **Database scaling** — indexes, read replicas and lag, sharding, consistent
+  hashing with virtual nodes, rebalancing, CAP, unique IDs.
+- **Async queues** — at-least-once delivery, retry with backoff + jitter, DLQ,
+  idempotency keys, outbox, pub/sub, SSE/WebSocket.
+- **Capstone: URL shortener** — 40k redirects/s, 100M links, base62 IDs,
+  collision handling, cache-aside, replicas, sharding, 301/302, expiry, abuse,
+  observability and failure drills.
+
+Each topic is a long-form Bangla story (roughly 7,000–9,000 characters) with the
+standard five sections (`কেন দরকার`, `মূল ধারণা`, `কোডে দেখি`, `ধাপে ধাপে`,
+`সাধারণ ভুল`), an example architecture SVG, a hands-on local lab, a cheat sheet
+and a production note. Each topic has two guided drills and one solo drill; the
+module ends with a normal 45-minute three-problem checkpoint and the Scale
+Architect badge. The track adds 21 judge problems (105 tests).
+
+Content paths:
+
+| Layer | Path |
+| --- | --- |
+| Track/topic metadata and concept notes | `src/lib/learning/design/` |
+| Problem definitions | `src/server/db/learning/design/` |
+| Module map and topic diagrams | `public/learning/system-design.svg`, `public/learning/system-design/` |
+| Visual configs | `src/lib/learning/visuals/foundation/system-design.ts` |
+
+Because the track is free, `requiresPurchase` stays false and `moduleUnlock`
+bypasses the sequential badge gate for `track === "design"` too.
 
 ## SQL Labs (ShopSphere project)
 
@@ -399,7 +456,12 @@ limits, visible in the problem list.
    checkpoint card and a module's next-track pager. On the SQL tracks also check
    `/learn/sql/project` and the `/learning/shopsphere.sql` download. Confirm an
    unknown track returns a real `404`.
-7. Keep `SEED_DEMO_DATA=false` in production; the seed still creates the admin
+7. With the app running, `pnpm a11y:system-design` runs axe WCAG 2.0/2.1 A+AA
+   plus best-practice on `/learn`, the masterclass module and its six topics at
+   390/1440 in light and dark; it also asserts one h1, no overflow and the
+   `system` visual. Production smoke checks the masterclass module, one topic
+   and one diagram.
+8. Keep `SEED_DEMO_DATA=false` in production; the seed still creates the admin
    account and curriculum content.
-8. Confirm no checkpoint attempts or QA submissions were left behind on the
+9. Confirm no checkpoint attempts or QA submissions were left behind on the
    staging database.

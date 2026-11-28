@@ -144,6 +144,20 @@ describe("track pager sequence", () => {
     expect(data?.previous?.subtitle).toContain("Career toolkit");
     expect(data?.previous?.href).toBe("/learn/git-github");
   });
+
+  it("places the system-design masterclass last and labels it", () => {
+    const design = LEARNING_MODULES.find(
+      (track) => track.slug === "system-design",
+    );
+    expect(design).toBeDefined();
+    if (!design) return;
+
+    const data = getTrackPagerData(design.slug);
+    expect(data?.position).toBe(LEARNING_MODULES.length);
+    expect(data?.next).toBeNull();
+    expect(data?.previous?.href).toBe("/learn/docker-cicd");
+    expect(data?.previous?.subtitle).toContain("Career toolkit");
+  });
 });
 
 describe("curriculum topic sequence", () => {

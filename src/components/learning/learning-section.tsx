@@ -35,7 +35,7 @@ export function LearningSection({
     >
       <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-x-4">
         <div className="flex flex-col items-center" aria-hidden="true">
-          <span className="grid size-7 shrink-0 place-items-center rounded-full border border-primary/25 bg-primary/10 font-mono text-[11px] font-semibold text-primary sm:size-8">
+          <span className="grid size-7 shrink-0 place-items-center rounded-full border border-primary/25 bg-primary/10 font-mono text-[11px] font-semibold text-foreground sm:size-8">
             {number}
           </span>
           {isLast ? null : (

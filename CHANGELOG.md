@@ -6,6 +6,13 @@ All notable changes to PAU OJ are documented here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- The system-design masterclass now passes an automated axe WCAG 2.0/2.1
+  A+AA pass on `/learn`, the module and all six topics at 390/1440 in light and
+  dark: lesson code blocks and wide tables are keyboard-focusable,
+  the lesson step-number and dark "down" node contrast meet 4.5:1, lesson
+  diagrams sit in a deliberate light figure panel in dark mode, and the
+  `system` visual uses a two-column tier grid on phones instead of horizontal
+  scrolling.
 - Scaled judge workers now heartbeat per process (`hostname:pid`) instead of
   per hostname, so two Compose replicas cannot collapse into one worker count.
   The srv deploy also verifies the running worker-container count after scaling.
@@ -101,6 +108,14 @@ All notable changes to PAU OJ are documented here. The format follows
   overlay dot is removed so “Online now” is not shown twice.
 
 ### Added
+- A free **System Design Masterclass** (`/learn/system-design`, track 12): six
+  long-form Bangla production stories (request lifecycle, load balancing,
+  caching, database scaling, async queues and a URL-shortener capstone), a new
+  animated `system` visual with role/tier architecture diagrams, six example
+  architecture SVGs, a module map, 21 judge drills (two guided and one solo per
+  topic) and a 45-minute three-problem checkpoint with the Scale Architect
+  badge. The track is free, has no sequential lock, and its lessons follow
+  নুসরাত at the fictional Dhaka ride-sharing startup চলো.
 - `/health` now reports `network: { somaxconn, tcpMaxSynBacklog }` from the
   app's namespace and `edge: { caddyMemoryLimitMb }` from a
   `pauoj:edge:caddy:memory` Redis bridge written by the host healthcheck, so

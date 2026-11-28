@@ -2,8 +2,18 @@ import type { Difficulty } from "@/lib/difficulty";
 
 export type LearningModuleStatus = "LIVE" | "PLANNED";
 
-/** Core algorithm tracks, project SQL labs, and free career-toolkit modules. */
-export type LearningTrack = "core" | "sql" | "tools";
+/** Core algorithm tracks, project SQL labs, free career tools and design masterclasses. */
+export type LearningTrack = "core" | "sql" | "tools" | "design";
+
+/** Story-first tracks: no tiered sets, two guided drills and solo drills. */
+export function isWorkshopTrack(track: LearningTrack | undefined): boolean {
+  return track === "tools" || track === "design";
+}
+
+/** The free system-design masterclass track. */
+export function isMasterclassTrack(track: LearningTrack | undefined): boolean {
+  return track === "design";
+}
 
 export type LearningCheckpointStatus =
   | "NOT_STARTED"

@@ -56,6 +56,7 @@ import {
 } from "./module-7";
 import { GIT_GITHUB_PROBLEMS } from "./tools/git";
 import { DOCKER_CICD_PROBLEMS } from "./tools/docker";
+import { SYSTEM_DESIGN_PROBLEMS } from "./design";
 
 function curriculumProblems(
   problems: SeedProblem[],
@@ -112,4 +113,5 @@ export const LEARNING_PROBLEMS: SeedProblem[] = [
   ...curriculumProblems(MODULE7_CHECKPOINT_PROBLEMS, "Module 7 · Checkpoint"),
   ...curriculumProblems(GIT_GITHUB_PROBLEMS, "Career Toolkit · Git & GitHub"),
   ...curriculumProblems(DOCKER_CICD_PROBLEMS, "Career Toolkit · Docker & CI/CD"),
+  ...curriculumProblems(SYSTEM_DESIGN_PROBLEMS, "System Design · Masterclass"),
 ];
