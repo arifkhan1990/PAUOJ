@@ -51,6 +51,35 @@ const WORKSHOP_STEPS: readonly Step[] = [
   },
 ];
 
+const DESIGN_STEPS: readonly Step[] = [
+  {
+    label: "Story & concept",
+    hint: "Production incident, then the model",
+    icon: BookOpen,
+  },
+  {
+    label: "Visual & code",
+    hint: "Animated architecture + runnable example",
+    icon: Compass,
+  },
+  {
+    label: "Lab",
+    hint: "Try it locally or on paper",
+    icon: Rocket,
+  },
+  {
+    label: "Capstone drills",
+    hint: "Six deep dives · 21 judge drills",
+    icon: Shapes,
+  },
+  {
+    label: "Checkpoint",
+    hint: "Timed · Scale Architect badge",
+    icon: Flag,
+    accent: true,
+  },
+];
+
 function StepItem({
   step,
   index,
@@ -146,14 +175,21 @@ export function LearningSteps({
 }: {
   muted?: boolean;
   /** `workshop` swaps tiered practice for solo drills and adds the discussion step. */
-  variant?: "track" | "workshop";
+  variant?: "track" | "workshop" | "design";
   className?: string;
 }) {
-  const steps = variant === "workshop" ? WORKSHOP_STEPS : TRACK_STEPS;
+  const steps =
+    variant === "design"
+      ? DESIGN_STEPS
+      : variant === "workshop"
+        ? WORKSHOP_STEPS
+        : TRACK_STEPS;
   const ariaLabel =
-    variant === "workshop"
-      ? `How this track works: ${steps.length} steps from the story to the discussion`
-      : `How a track works: ${steps.length} steps from the concept note to the timed checkpoint`;
+    variant === "design"
+      ? `How this masterclass works: ${steps.length} steps from the story to the capstone checkpoint`
+      : variant === "workshop"
+        ? `How this track works: ${steps.length} steps from the story to the discussion`
+        : `How a track works: ${steps.length} steps from the concept note to the timed checkpoint`;
 
   return (
     <ol

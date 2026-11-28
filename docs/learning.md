@@ -14,9 +14,9 @@ path, not only a problem archive. It has four kinds of track:
 2. Two project-driven SQL labs (Basic and Advanced SQL on ShopSphere).
 3. Two free career-toolkit tracks (Git & GitHub, Docker & CI/CD) that every
    learner can open at any time.
-4. One free system-design masterclass (`system-design`, track 12): six
-   production stories with animated architecture visuals, example diagrams,
-   code and 21 judge drills.
+4. One free system-design masterclass (`system-design`, track 12): nine
+   chapters and 41 topics with animated architecture visuals, code and 21 judge
+   drills on six deep-dive topics.
 
 ## How a module works
 
@@ -111,10 +111,10 @@ or three extra problems. Every core track ends with a mixed three-problem
 checkpoint and a module badge. The SQL labs add 23 topics and 136 project
 problems, including the DDL/DML script labs. The two free toolkit tracks add six
 workshop topics and 30 judge-backed drills; each track ends with its own
-45-minute checkpoint and badge. The system-design masterclass adds six
-production-story topics and 21 judge-backed drills (105 tests), plus a
-three-problem checkpoint and the Scale Architect badge; its lessons also carry
-six architecture diagrams and a new animated `system` visual. Across the
+45-minute checkpoint and badge. The system-design masterclass adds nine
+chapters and 41 topics; six deep-dive topics carry 21 judge-backed drills (105
+tests), plus a three-problem checkpoint and the Scale Architect badge, while
+every topic has a story, an animated `system` visual, code and a lab. Across the
 non-SQL learning curriculum that is 481 problems and 3,049 test runs; the SQL
 labs add 136 problems. The toolkit labs
 are run on the learner's machine, not in the judge.
@@ -318,39 +318,42 @@ sequential badge gate for `track === "tools"` and `track === "design"`.
 One free `design` track turns the same learning shell into a system-design
 masterclass. It is always open: no purchase, no previous checkpoint, no
 sequential lock. The story follows নুসরাত at **চলো**, a fictional Dhaka
-ride-sharing startup, from a slow Sunday request to a cricket-final traffic
-spike. The teaching style is incident → diagram → numbers → code → trade-off.
+ride-sharing startup. The teaching style is incident → diagram → numbers → code
+→ trade-off. One module holds **nine chapters and 41 topics**:
 
-- **Request lifecycle** — DNS/TLS/CDN/LB/app/cache/DB hops, p50/p95/p99,
-  Little's Law, napkin math, scale up vs out.
-- **Load balancing** — stateless services, L4 vs L7, round robin / least
-  connections / weighted, health checks, drain, active-standby, token-bucket
-  rate limiting.
-- **Caching** — cache-aside, TTL, invalidation, stampede/single-flight, hot keys,
-  Redis, CDN headers.
-- **Database scaling** — indexes, read replicas and lag, sharding, consistent
-  hashing with virtual nodes, rebalancing, CAP, unique IDs.
-- **Async queues** — at-least-once delivery, retry with backoff + jitter, DLQ,
-  idempotency keys, outbox, pub/sub, SSE/WebSocket.
-- **Capstone: URL shortener** — 40k redirects/s, 100M links, base62 IDs,
-  collision handling, cache-aside, replicas, sharding, 301/302, expiry, abuse,
-  observability and failure drills.
+- **01 Foundations** — request lifecycle, latency/throughput, napkin math.
+- **02 Scaling** — vertical vs horizontal, load balancing, stateless services,
+  caching, CDN/content delivery.
+- **03 Data & Storage** — SQL vs NoSQL, indexes, storage engines, replication,
+  a database-scaling deep dive, sharding, consistent hashing, unique IDs, CAP,
+  consensus, transactions, files/media.
+- **04 Communication** — REST/RPC/GraphQL, message queues, pub/sub, realtime.
+- **05 Reliability** — redundancy/failover, rate limiting, timeouts/retries,
+  observability.
+- **06 Architecture** — monolith vs microservices, service discovery, sagas,
+  batch/stream processing.
+- **07 Security** — authentication, authorization, encryption/secrets.
+- **08 Shipping** — testing, CI/CD and deployments.
+- **09 Whole Systems** — HLD/LLD, URL shortener, news feed, chat.
 
-Each topic is a long-form Bangla story (roughly 7,000–9,000 characters) with the
-standard five sections (`কেন দরকার`, `মূল ধারণা`, `কোডে দেখি`, `ধাপে ধাপে`,
-`সাধারণ ভুল`), an example architecture SVG, a hands-on local lab, a cheat sheet
-and a production note. Each topic has two guided drills and one solo drill; the
-module ends with a normal 45-minute three-problem checkpoint and the Scale
-Architect badge. The track adds 21 judge problems (105 tests).
+Six deep-dive topics (request lifecycle, load balancing, caching, database
+scaling, message queues and URL shortener) carry two guided and one solo drill
+each, plus the 45-minute Scale Architect checkpoint: **21 judge problems / 105
+tests**. The other 35 topics are focused **content-only** lessons (roughly
+2,600–3,500 Bangla characters) with the same five sections, a table, a code
+example, a hands-on lab, a cheat sheet and a production note; their animated
+`system` visual is the architecture diagram. The chapter map lives in
+`src/lib/learning/design/chapters.ts`.
 
 Content paths:
 
 | Layer | Path |
 | --- | --- |
 | Track/topic metadata and concept notes | `src/lib/learning/design/` |
+| Chapter map | `src/lib/learning/design/chapters.ts` |
 | Problem definitions | `src/server/db/learning/design/` |
-| Module map and topic diagrams | `public/learning/system-design.svg`, `public/learning/system-design/` |
-| Visual configs | `src/lib/learning/visuals/foundation/system-design.ts` |
+| Module map and deep-dive diagrams | `public/learning/system-design.svg`, `public/learning/system-design/` |
+| Visual configs | `src/lib/learning/visuals/foundation/system-design*.ts` |
 
 Because the track is free, `requiresPurchase` stays false and `moduleUnlock`
 bypasses the sequential badge gate for `track === "design"` too.
@@ -457,7 +460,7 @@ limits, visible in the problem list.
    `/learn/sql/project` and the `/learning/shopsphere.sql` download. Confirm an
    unknown track returns a real `404`.
 7. With the app running, `pnpm a11y:system-design` runs axe WCAG 2.0/2.1 A+AA
-   plus best-practice on `/learn`, the masterclass module and its six topics at
+   plus best-practice on `/learn`, the masterclass module and all 41 topics at
    390/1440 in light and dark; it also asserts one h1, no overflow and the
    `system` visual. Production smoke checks the masterclass module, one topic
    and one diagram.

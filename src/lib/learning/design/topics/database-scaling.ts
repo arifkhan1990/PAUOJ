@@ -144,7 +144,7 @@ Replica যোগ করলে অ্যাপকে read/write split শিখ�
 
 export const databaseScalingTopic: LearningTopicDefinition = {
   slug: "database-scaling",
-  title: "When One Database Isn't Enough",
+  title: "Database Scaling",
   titleBn: "ডেটাবেস যখন একা যথেষ্ট নয়",
   summary:
     "রেপ্লিকা, শার্ডিং আর consistent hashing দিয়ে ডেটা আর রাইট বাড়াও—consistency-র দাম জেনে।",

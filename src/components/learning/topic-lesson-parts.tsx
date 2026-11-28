@@ -144,8 +144,11 @@ export function LessonHeader({
             </span>
             <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <FileCode2 className="size-3.5" aria-hidden="true" />
-              {topic.progress.total}{" "}
-              {topic.progress.total === 1 ? "problem" : "problems"}
+              {topic.progress.total > 0
+                ? `${topic.progress.total} ${
+                    topic.progress.total === 1 ? "problem" : "problems"
+                  }`
+                : "Story · visual · lab"}
             </span>
           </div>
         </div>

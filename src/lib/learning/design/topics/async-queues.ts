@@ -142,7 +142,7 @@ Queue যোগ করলে "কিছু সময় পরে" একটা 
 
 export const asyncQueuesTopic: LearningTopicDefinition = {
   slug: "async-queues",
-  title: "Do It Later, Never Lose It",
+  title: "Message Queues",
   titleBn: "পরে করো, হারিও না",
   summary:
     "কিউ, ওয়ার্কার, রিট্রাই আর idempotency দিয়ে ধীর কাজ রিকোয়েস্টের বাইরে নাও—আর কিছু হারিও না।",

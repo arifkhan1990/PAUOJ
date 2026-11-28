@@ -167,7 +167,7 @@ Redirect endpoint-এ কোনো synchronous analytics write রাখো ন�
 
 export const capstoneUrlShortenerTopic: LearningTopicDefinition = {
   slug: "capstone-url-shortener",
-  title: "Capstone: Short Links at Scale",
+  title: "Design a URL Shortener",
   titleBn: "ক্যাপস্টোন: কোটি শর্ট লিংক",
   summary:
     "ক্রিকেট ফাইনালের চাপে চলো Short-এর পুরো ডিজাইন: base62, ক্যাশ, শার্ডিং, রেট লিমিট আর failure drill।",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LEARNING_MODULES } from "./modules";
 import { requiresPurchase } from "./payments";
+import { DESIGN_CHAPTERS, designTopicSlugs } from "./design/chapters";
 
 function refs(module: (typeof LEARNING_MODULES)[number]): string[] {
   const topicRefs = module.topics.flatMap((topic) => [
@@ -89,7 +90,7 @@ describe("learning curriculum shape", () => {
     }
   });
 
-  it("ships one free system-design masterclass with six story topics", () => {
+  it("ships one free system-design masterclass with nine chapters and 41 topics", () => {
     expect(DESIGN_MODULES).toHaveLength(1);
     const track = DESIGN_MODULES[0];
     expect(track.slug).toBe("system-design");
@@ -98,20 +99,52 @@ describe("learning curriculum shape", () => {
     expect(track.practiceTier).toBe("WORKSHOP");
     expect(requiresPurchase(track.slug)).toBe(false);
     expect(track.diagram?.src).toBe("/learning/system-design.svg");
-    expect(track.topics).toHaveLength(6);
+    expect(track.topics).toHaveLength(41);
     expect(track.checkpoint?.problemSlugs).toHaveLength(3);
     expect(track.checkpoint?.durationMinutes).toBe(45);
 
-    for (const topic of track.topics) {
+    expect(DESIGN_CHAPTERS.map((chapter) => chapter.slug)).toEqual([
+      "foundations",
+      "scaling",
+      "data-storage",
+      "communication",
+      "reliability",
+      "architecture",
+      "security",
+      "shipping",
+      "whole-systems",
+    ]);
+    expect(new Set(designTopicSlugs()).size).toBe(41);
+    expect(designTopicSlugs()).toEqual(track.topics.map((topic) => topic.slug));
+
+    const drillTopics = track.topics.filter((topic) => !topic.contentOnly);
+    expect(drillTopics.map((topic) => topic.slug)).toEqual([
+      "request-lifecycle",
+      "load-balancing",
+      "caching",
+      "database-scaling",
+      "async-queues",
+      "capstone-url-shortener",
+    ]);
+    for (const topic of drillTopics) {
       expect(topic.guidedProblemSlugs).toHaveLength(2);
       expect(topic.extraProblemSlugs).toHaveLength(1);
       expect(topic.practiceProblemSlugs.easy).toHaveLength(0);
       expect(topic.practiceProblemSlugs.medium).toHaveLength(0);
       expect(topic.practiceProblemSlugs.hard).toHaveLength(0);
+    }
+    for (const topic of track.topics.filter((item) => item.contentOnly)) {
+      expect(topic.guidedProblemSlugs).toHaveLength(0);
+      expect(topic.extraProblemSlugs).toHaveLength(0);
+      expect(topic.practiceProblemSlugs.easy).toHaveLength(0);
+      expect(topic.practiceProblemSlugs.medium).toHaveLength(0);
+      expect(topic.practiceProblemSlugs.hard).toHaveLength(0);
+    }
+    for (const topic of track.topics) {
       expect(topic.concept.length).toBeGreaterThan(2_500);
     }
 
-    expect(new Set(refs(track)).size).toBe(track.topics.length * 3 + 3);
+    expect(new Set(refs(track)).size).toBe(drillTopics.length * 3 + 3);
   });
 
   it("ships two free career-toolkit workshop tracks", () => {

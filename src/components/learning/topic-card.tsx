@@ -54,6 +54,14 @@ function TopicProgress({
     );
   }
 
+  if (topic.contentOnly) {
+    return (
+      <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+        Story · animated visual · code · lab
+      </p>
+    );
+  }
+
   return (
     <LearningProgressBar
       solved={topic.progress.solved}

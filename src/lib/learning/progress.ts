@@ -123,6 +123,7 @@ export function buildLearningTopicView(
     progress: progressForProblemViews(all),
     locked: false,
     unlockHint: null,
+    contentOnly: topic.contentOnly ?? false,
   };
 }
 

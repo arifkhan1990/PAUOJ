@@ -16,6 +16,7 @@ import { TopicCard } from "@/components/learning/topic-card";
 import { LessonVisual } from "@/components/learning/visuals/lesson-visual";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { getLearningModule as getLearningModuleDefinition } from "@/lib/learning/modules";
+import { chapterTopics } from "@/lib/learning/design/chapters";
 import { isMasterclassTrack, isWorkshopTrack } from "@/lib/learning/types";
 import { purchasePriceBdt } from "@/lib/learning/payments";
 import { getLessonVisual } from "@/lib/learning/visuals";
@@ -176,7 +177,7 @@ export default async function LearningModulePage({
         />
         <LearningSteps
           muted={!isLive}
-          variant={isTools ? "workshop" : "track"}
+          variant={isDesign ? "design" : isTools ? "workshop" : "track"}
           className="mt-4"
         />
       </section>
@@ -220,23 +221,75 @@ export default async function LearningModulePage({
             !isLive
               ? "The published outline — concept notes and problem sets are being authored."
               : isDesign
-                ? "Work through them in order — each topic starts with a production incident, a visual story, guided drills and one solo design drill."
+                ? "Nine chapters, 41 topics. Every topic has a production story, animated visual, code and a lab; the six deep-dive topics add 21 judge drills."
                 : isTools
                   ? "Work through them in order — each topic starts with a story, then guided drills and solo drills."
                   : "Work through them in order — each topic has a concept note, guided problems and tiered practice."
           }
         />
-        <ul role="list" className="mt-4 grid gap-2.5">
-          {track.topics.map((topic, index) => (
-            <TopicCard
-              key={topic.slug}
-              topic={topic}
-              moduleSlug={track.slug}
-              position={index + 1}
-              planned={!isLive}
-            />
-          ))}
-        </ul>
+        {isDesign ? (
+          <div className="mt-6 space-y-10">
+            {chapterTopics(track.topics).map(({ chapter, topics }) => (
+              <section
+                key={chapter.slug}
+                aria-labelledby={`chapter-${chapter.slug}`}
+              >
+                <div className="flex items-start gap-3 border-b border-border pb-3">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center rounded-md border border-primary/25 bg-primary/10 font-mono text-xs font-semibold text-foreground"
+                  >
+                    {chapter.number}
+                  </span>
+                  <div className="min-w-0">
+                    <h3
+                      id={`chapter-${chapter.slug}`}
+                      className="text-base font-semibold tracking-tight sm:text-lg"
+                    >
+                      {chapter.titleBn}{" "}
+                      <span className="font-normal text-muted-foreground">
+                        · {chapter.title}
+                      </span>
+                    </h3>
+                    <p
+                      lang="bn"
+                      className="mt-0.5 text-xs leading-relaxed text-muted-foreground"
+                    >
+                      {chapter.summary}
+                    </p>
+                  </div>
+                </div>
+                <ul role="list" className="mt-3 grid gap-2.5">
+                  {topics.map((topic) => (
+                    <TopicCard
+                      key={topic.slug}
+                      topic={topic}
+                      moduleSlug={track.slug}
+                      position={
+                        track.topics.findIndex(
+                          (item) => item.slug === topic.slug,
+                        ) + 1
+                      }
+                      planned={!isLive}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <ul role="list" className="mt-4 grid gap-2.5">
+            {track.topics.map((topic, index) => (
+              <TopicCard
+                key={topic.slug}
+                topic={topic}
+                moduleSlug={track.slug}
+                position={index + 1}
+                planned={!isLive}
+              />
+            ))}
+          </ul>
+        )}
       </section>
 
       {isLive && track.checkpoint ? (

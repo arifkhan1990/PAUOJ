@@ -104,6 +104,12 @@ const RAIL_LABEL: Record<string, string> = {
   "shard-ring": "hash(key) % 360 · vnode ×100",
   queue: "retry ×3 → DLQ",
   capstone: "40k redirect/s · p95 < 50ms",
+  database: "WAL → memtable → SSTable",
+  storage: "presigned S3 → CDN",
+  microservices: "domain আলাদা · deploy আলাদা",
+  hld: "HLD → LLD zoom",
+  feed: "fan-out · p95 200ms",
+  chat: "20M WS · ordering",
 };
 
 const BADGE_TONE = {

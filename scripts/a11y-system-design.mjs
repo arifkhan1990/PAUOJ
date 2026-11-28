@@ -6,13 +6,13 @@
  * axe-core from node_modules, and runs the WCAG 2.0/2.1 A+AA + best-practice
  * rules against every page/theme/viewport combination. Alongside axe it checks
  * what axe cannot: horizontal overflow, a single h1, Next.js error text and the
- * presence of the `system` lesson visual.
+ * presence of a lesson visual.
  *
  * Usage: pnpm a11y:system-design
  * Env:   BASE_URL (default http://localhost:3000), CHROME_BIN (default google-chrome)
  *
  * Exit code 1 on any serious/critical axe violation, horizontal overflow,
- * missing/duplicate h1, page error text or a missing system visual.
+ * missing/duplicate h1, page error text or a missing lesson visual.
  * Minor/moderate axe findings are printed for triage but do not fail the run.
  */
 import { readFileSync } from "node:fs";
@@ -37,11 +37,46 @@ const VIEWPORTS = [
 
 const TOPIC_SLUGS = [
   "request-lifecycle",
+  "latency-throughput",
+  "napkin-math",
+  "vertical-horizontal",
   "load-balancing",
+  "stateless",
   "caching",
+  "content-delivery",
+  "sql-nosql",
+  "indexes",
+  "storage-engines",
+  "replication",
   "database-scaling",
+  "sharding",
+  "consistent-hashing",
+  "unique-ids",
+  "cap",
+  "consensus",
+  "transactions",
+  "files",
+  "apis",
   "async-queues",
+  "pubsub",
+  "realtime",
+  "redundancy",
+  "rate-limiting",
+  "timeouts-retries",
+  "observability",
+  "microservices",
+  "service-discovery",
+  "sagas",
+  "batch-stream",
+  "authentication",
+  "authorization",
+  "encryption",
+  "testing",
+  "cicd",
+  "hld-lld",
   "capstone-url-shortener",
+  "design-news-feed",
+  "design-chat",
 ];
 
 const PAGES = [
@@ -137,7 +172,7 @@ async function pageChecks(chrome) {
     const root = document.documentElement;
     const h1s = [...document.querySelectorAll("h1")];
     const text = document.body ? document.body.innerText : "";
-    const visuals = [...document.querySelectorAll('figure[data-visual-kind="system"]')];
+    const visuals = [...document.querySelectorAll('figure[data-visual-kind]')];
     const sized = visuals
       .map((element) => element.getBoundingClientRect())
       .filter((rect) => rect.width > 0 && rect.height > 0);
@@ -168,7 +203,7 @@ async function waitForSettled(chrome, { expectSystemVisual }) {
   let previous = null;
   while (Date.now() < deadline) {
     const snap = await chrome.evaluate(`(() => {
-      const visuals = [...document.querySelectorAll('figure[data-visual-kind="system"]')]
+      const visuals = [...document.querySelectorAll('figure[data-visual-kind]')]
         .map((element) => element.getBoundingClientRect())
         .filter((rect) => rect.width > 0 && rect.height > 0);
       return {
@@ -228,7 +263,7 @@ async function auditRun(chrome, { page, theme, viewport, index }) {
   if (page.expectSystemVisual && !checks.visual) {
     runFindings.push({
       kind: "visual",
-      message: `the system lesson visual is missing or has zero size (matches: ${checks.visualCount})`,
+      message: `the lesson visual is missing or has zero size (matches: ${checks.visualCount})`,
     });
   }
 

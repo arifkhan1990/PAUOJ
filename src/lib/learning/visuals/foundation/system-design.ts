@@ -1,11 +1,20 @@
 import type { LessonVisualConfig } from "@/lib/learning/visual-types";
 
+import { systemDesignExtraAVisuals } from "./system-design-extra-a";
+import { systemDesignExtraBVisuals } from "./system-design-extra-b";
+import { systemDesignExtraCVisuals } from "./system-design-extra-c";
+
 /**
- * Visual configs for the free `system-design` track (six production stories).
+ * Visual configs for the free `system-design` track: nine chapters, 41 topics.
  * Keys follow the merged `${moduleSlug}/${topicSlug}` convention; every config
- * hands the `system` visual an explicit node/tier architecture.
+ * hands the `system` visual an explicit node/tier architecture. The six
+ * original production stories live here, the newer topics are split across
+ * `system-design-extra-a/b/c` to keep each file small.
  */
 export const systemDesignVisuals: Record<string, LessonVisualConfig> = {
+  ...systemDesignExtraAVisuals,
+  ...systemDesignExtraBVisuals,
+  ...systemDesignExtraCVisuals,
   "system-design/request-lifecycle": {
     kind: "system",
     title: "একটা রিকোয়েস্ট, ছয়টা স্টেশন",
@@ -36,7 +45,7 @@ export const systemDesignVisuals: Record<string, LessonVisualConfig> = {
     kind: "system",
     title: "এক দরজা, তিন সার্ভার",
     caption:
-      "লোড ব্যালান্সার ট্রাফিক ভাগ করে, আর একটা সার্ভার down হলে বাকিরা কাজ চালিয়ে যায়।",
+      "লোড ব্যালান্সার লোড ভাগ করে, আর একটা সার্ভার down হলে বাকিরা কাজ চালিয়ে যায়।",
     steps: [
       { label: "একটা API সার্ভার ভাঙে", note: "রবিবার ৬টায় CPU ১০০%" },
       { label: "দুই সার্ভার বসাও", note: "stateless হলে session কোথায়" },

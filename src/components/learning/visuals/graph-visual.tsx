@@ -133,6 +133,7 @@ function maxFlow(nodeCount: number, edges: Edges, capacityAt: (index: number) =>
 export function GraphVisual({ config, compact = false }: VisualProps) {
   const variant = config.data?.variant ?? "bfs";
   const flowVariant = variant === "flow";
+  const consensusVariant = variant === "consensus";
   const labels = (config.data?.labels?.length ? config.data.labels : flowVariant ? FLOW_LABELS : DEFAULT_LABELS).slice(0, 7);
   const labelsAreShort = labels.every((label) => label.length <= 3);
   const flowSample = flowVariant && labels.length === FLOW_LABELS.length && !config.data?.edges?.length;
@@ -150,25 +151,38 @@ export function GraphVisual({ config, compact = false }: VisualProps) {
     ),
   );
   const flowEdges = new Set(flow.flowByEdge.flatMap((amount, index) => (amount > 0 ? [index] : [])));
+  // Consensus: highlight the smallest majority (quorum) and the edges inside it.
+  const quorum = new Set(
+    labels.map((_, index) => index).slice(0, Math.floor(labels.length / 2) + 1),
+  );
+  const quorumEdges = new Set(
+    edges.flatMap(([a, b], index) =>
+      quorum.has(a) && quorum.has(b) ? [index] : [],
+    ),
+  );
   const activeEdges =
-    variant === "dijkstra" ? pathEdges : flowVariant ? flowEdges : variant === "mst" ? mst.edges : tree.treeEdges;
+    variant === "dijkstra" ? pathEdges : flowVariant ? flowEdges : consensusVariant ? quorumEdges : variant === "mst" ? mst.edges : tree.treeEdges;
 
   const activeSet =
     variant === "dijkstra"
       ? new Set(shortest.path)
       : flowVariant
         ? new Set([0, labels.length - 1, ...[...flowEdges].flatMap((index) => edges[index] ?? [])])
-        : variant === "mst"
-          ? new Set(labels.map((_, index) => index))
-          : new Set(tree.order);
+        : consensusVariant
+          ? quorum
+          : variant === "mst"
+            ? new Set(labels.map((_, index) => index))
+            : new Set(tree.order);
   const activeOrder =
     variant === "dijkstra"
       ? shortest.path
       : flowVariant
         ? [...flowEdges].flatMap((index) => edges[index] ?? [])
-        : variant === "mst"
-          ? [...mst.edges].flatMap((index) => edges[index] ?? [])
-          : tree.order;
+        : consensusVariant
+          ? [...quorum]
+          : variant === "mst"
+            ? [...mst.edges].flatMap((index) => edges[index] ?? [])
+            : tree.order;
 
   const points = labels.map((_, index) => {
     const angle = -Math.PI / 2 + (index / Math.max(1, labels.length)) * Math.PI * 2;
@@ -177,7 +191,9 @@ export function GraphVisual({ config, compact = false }: VisualProps) {
 
   const strip = variant === "dijkstra" ? `dist → ${labels[labels.length - 1] ?? "?"} = ${shortest.distance[labels.length - 1] ?? "∞"}`
     : variant === "mst" ? `MST total = ${mst.total}`
-    : flowVariant ? `max flow = ${Math.round(flow.total * 100) / 100}` : "queue order";
+    : flowVariant ? `max flow = ${Math.round(flow.total * 100) / 100}`
+    : consensusVariant ? `quorum ${quorum.size}/${labels.length} · term 2`
+    : "queue order";
 
   return (
     <VisualFrame config={config} compact={compact}>

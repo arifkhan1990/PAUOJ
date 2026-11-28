@@ -27,6 +27,8 @@ export type LearningTopicDefinition = {
   titleBn: string;
   summary: string;
   concept: string;
+  /** Lesson-only topic: no judge drills, only the story, visual, code and lab. */
+  contentOnly?: boolean;
   guidedProblemSlugs: string[];
   practiceProblemSlugs: {
     easy: string[];
@@ -101,6 +103,8 @@ export type LearningTopicView = {
   progress: LearningProgress;
   locked: boolean;
   unlockHint: string | null;
+  /** Content-only masterclass lesson: no judge drills. */
+  contentOnly?: boolean;
   /** Premium module without an entitlement: render the paywall, not the lesson. */
   paywalled?: boolean;
 };

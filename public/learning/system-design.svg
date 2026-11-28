@@ -1,79 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="sd-title sd-desc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif">
-  <title id="sd-title">সিস্টেম ডিজাইন মাস্টারক্লাসের ছয় ধাপের মানচিত্র</title>
-  <desc id="sd-desc">ছয়টি ধাপ এক সারিতে: রিকোয়েস্টের যাত্রা, লোড ব্যালান্সিং, ক্যাশিং, ডেটাবেস স্কেলিং, অ্যাসিংক কিউ এবং ক্যাপস্টোন URL শর্টনার। প্রতিটি ধাপ আগেরটার উপর দাঁড়ায়, শেষে চলো শর্ট-এর পূর্ণ আর্কিটেকচার।</desc>
+  <title id="sd-title">সিস্টেম ডিজাইন মাস্টারক্লাসের নয় অধ্যায়ের মানচিত্র</title>
+  <desc id="sd-desc">নয়টি অধ্যায় দুই সারিতে: ভিত্তি, স্কেলিং, ডেটা ও স্টোরেজ, যোগাযোগ, নির্ভরযোগ্যতা, আর্কিটেকচার, নিরাপত্তা, শিপিং এবং পুরো সিস্টেম। প্রতিটি অধ্যায়ে টপিক সংখ্যা আর মূল শব্দ দেওয়া আছে, মোট ৪১টি টপিক।</desc>
   <defs>
     <pattern id="sd-dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" opacity="0.45"/>
     </pattern>
-    <marker id="sd-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto-start-reverse">
-      <path d="M1 1 L11 6 L1 11 Z" fill="#b45309"/>
-    </marker>
   </defs>
 
   <rect width="1200" height="320" fill="#fbf8f2"/>
   <rect width="1200" height="320" fill="url(#sd-dots)"/>
 
-  <rect x="32" y="28" width="126" height="34" rx="17" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
-  <text x="95" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309" letter-spacing="1.6">MODULE 12</text>
-  <text x="176" y="54" font-size="26" font-weight="700" fill="#0f172a">System Design Masterclass</text>
-  <text x="32" y="90" font-size="15" fill="#64748b">এক সার্ভার থেকে কোটি ইউজার — প্রতিটা ধাপ একটা প্রোডাকশন গল্প</text>
+  <rect x="32" y="24" width="126" height="32" rx="16" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+  <text x="95" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309" letter-spacing="1.4">MODULE 12</text>
+  <text x="176" y="50" font-size="24" font-weight="700" fill="#0f172a">System Design Masterclass</text>
+  <text x="1168" y="49" text-anchor="end" font-size="15" font-weight="600" fill="#475569">৯ অধ্যায় · ৪১ টপিক</text>
+  <text x="32" y="82" font-size="15" fill="#64748b">এক সার্ভার থেকে কোটি ইউজার — নয় অধ্যায়ে ৪১ টপিক, শেষে তিনটি পুরো সিস্টেম ডিজাইন</text>
 
-  <rect x="32" y="112" width="176" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <circle cx="56" cy="136" r="14" fill="#fef3c7"/>
-  <text x="56" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">১</text>
-  <text x="48" y="178" font-size="17" font-weight="700" fill="#0f172a">রিকোয়েস্টের যাত্রা</text>
-  <text x="48" y="202" font-size="14" fill="#64748b">DNS থেকে DB</text>
-  <text x="48" y="222" font-size="14" fill="#64748b">latency বাজেট</text>
-  <text x="48" y="246" font-size="14" font-weight="600" fill="#2563eb">p95 · SLO</text>
+  <!-- 01 Foundations -->
+  <rect x="32" y="104" width="208" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="56" cy="128" r="12" fill="#fef3c7"/>
+  <text x="56" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">১</text>
+  <text x="228" y="133" text-anchor="end" font-size="14" fill="#2563eb">৩ টপিক</text>
+  <text x="44" y="156" font-size="17" font-weight="700" fill="#0f172a">ভিত্তি</text>
+  <text x="44" y="175" font-size="14" fill="#475569">রিকোয়েস্ট · latency</text>
+  <text x="44" y="193" font-size="14" fill="#475569">p95 · napkin math</text>
 
-  <line x1="212" y1="187" x2="228" y2="187" stroke="#b45309" stroke-width="3" stroke-linecap="round" marker-end="url(#sd-arrow)"/>
+  <!-- 02 Scaling -->
+  <rect x="264" y="104" width="208" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="288" cy="128" r="12" fill="#fef3c7"/>
+  <text x="288" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">২</text>
+  <text x="460" y="133" text-anchor="end" font-size="14" fill="#2563eb">৫ টপিক</text>
+  <text x="276" y="156" font-size="17" font-weight="700" fill="#0f172a">স্কেলিং</text>
+  <text x="276" y="175" font-size="14" fill="#475569">scale up/out · stateless</text>
+  <text x="276" y="193" font-size="14" fill="#475569">load balancer · CDN</text>
 
-  <rect x="232" y="112" width="176" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <circle cx="256" cy="136" r="14" fill="#fef3c7"/>
-  <text x="256" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">২</text>
-  <text x="248" y="178" font-size="17" font-weight="700" fill="#0f172a">লোড ব্যালান্সিং</text>
-  <text x="248" y="202" font-size="14" fill="#64748b">এক দরজা</text>
-  <text x="248" y="222" font-size="14" fill="#64748b">অনেক সার্ভার</text>
-  <text x="248" y="246" font-size="14" font-weight="600" fill="#2563eb">health check</text>
+  <!-- 03 Data & Storage -->
+  <rect x="496" y="104" width="208" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="520" cy="128" r="12" fill="#fef3c7"/>
+  <text x="520" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৩</text>
+  <text x="692" y="133" text-anchor="end" font-size="14" fill="#2563eb">১২ টপিক</text>
+  <text x="508" y="156" font-size="17" font-weight="700" fill="#0f172a">ডেটা ও স্টোরেজ</text>
+  <text x="508" y="175" font-size="14" fill="#475569">SQL · index · replica</text>
+  <text x="508" y="193" font-size="14" fill="#475569">shard · CAP · quorum</text>
 
-  <line x1="412" y1="187" x2="428" y2="187" stroke="#b45309" stroke-width="3" stroke-linecap="round" marker-end="url(#sd-arrow)"/>
+  <!-- 04 Communication -->
+  <rect x="728" y="104" width="208" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="752" cy="128" r="12" fill="#fef3c7"/>
+  <text x="752" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৪</text>
+  <text x="924" y="133" text-anchor="end" font-size="14" fill="#2563eb">৪ টপিক</text>
+  <text x="740" y="156" font-size="17" font-weight="700" fill="#0f172a">যোগাযোগ</text>
+  <text x="740" y="175" font-size="14" fill="#475569">REST · RPC · GraphQL</text>
+  <text x="740" y="193" font-size="14" fill="#475569">queue · pub/sub · WS</text>
 
-  <rect x="432" y="112" width="176" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <circle cx="456" cy="136" r="14" fill="#fef3c7"/>
-  <text x="456" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৩</text>
-  <text x="448" y="178" font-size="17" font-weight="700" fill="#0f172a">ক্যাশিং</text>
-  <text x="448" y="202" font-size="14" fill="#64748b">HIT · MISS</text>
-  <text x="448" y="222" font-size="14" fill="#64748b">TTL আর invalidation</text>
-  <text x="448" y="246" font-size="14" font-weight="600" fill="#059669">hit rate</text>
+  <!-- 05 Reliability -->
+  <rect x="960" y="104" width="208" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="984" cy="128" r="12" fill="#fef3c7"/>
+  <text x="984" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৫</text>
+  <text x="1156" y="133" text-anchor="end" font-size="14" fill="#2563eb">৪ টপিক</text>
+  <text x="972" y="156" font-size="17" font-weight="700" fill="#0f172a">নির্ভরযোগ্যতা</text>
+  <text x="972" y="175" font-size="14" fill="#475569">redundancy · failover</text>
+  <text x="972" y="193" font-size="14" fill="#475569">rate limit · retry · SLO</text>
 
-  <line x1="612" y1="187" x2="628" y2="187" stroke="#b45309" stroke-width="3" stroke-linecap="round" marker-end="url(#sd-arrow)"/>
+  <!-- 06 Architecture -->
+  <rect x="32" y="210" width="272" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="56" cy="234" r="12" fill="#fef3c7"/>
+  <text x="56" y="239" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৬</text>
+  <text x="292" y="239" text-anchor="end" font-size="14" fill="#2563eb">৪ টপিক</text>
+  <text x="44" y="262" font-size="17" font-weight="700" fill="#0f172a">আর্কিটেকচার</text>
+  <text x="44" y="281" font-size="14" fill="#475569">monolith → microservice</text>
+  <text x="44" y="299" font-size="14" fill="#475569">discovery · saga · stream</text>
 
-  <rect x="632" y="112" width="176" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <circle cx="656" cy="136" r="14" fill="#fef3c7"/>
-  <text x="656" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৪</text>
-  <text x="648" y="178" font-size="17" font-weight="700" fill="#0f172a">ডেটাবেস স্কেলিং</text>
-  <text x="648" y="202" font-size="14" fill="#64748b">replica · shard</text>
-  <text x="648" y="222" font-size="14" fill="#64748b">consistent hash</text>
-  <text x="648" y="246" font-size="14" font-weight="600" fill="#2563eb">ring</text>
+  <!-- 07 Security -->
+  <rect x="320" y="210" width="272" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="344" cy="234" r="12" fill="#fef3c7"/>
+  <text x="344" y="239" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৭</text>
+  <text x="580" y="239" text-anchor="end" font-size="14" fill="#2563eb">৩ টপিক</text>
+  <text x="332" y="262" font-size="17" font-weight="700" fill="#0f172a">নিরাপত্তা</text>
+  <text x="332" y="281" font-size="14" fill="#475569">authn · authz · IDOR</text>
+  <text x="332" y="299" font-size="14" fill="#475569">TLS · AES · KMS</text>
 
-  <line x1="812" y1="187" x2="828" y2="187" stroke="#b45309" stroke-width="3" stroke-linecap="round" marker-end="url(#sd-arrow)"/>
+  <!-- 08 Shipping -->
+  <rect x="608" y="210" width="272" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="632" cy="234" r="12" fill="#fef3c7"/>
+  <text x="632" y="239" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৮</text>
+  <text x="868" y="239" text-anchor="end" font-size="14" fill="#2563eb">২ টপিক</text>
+  <text x="620" y="262" font-size="17" font-weight="700" fill="#0f172a">শিপিং</text>
+  <text x="620" y="281" font-size="14" fill="#475569">test pyramid</text>
+  <text x="620" y="299" font-size="14" fill="#475569">CI/CD · canary · rollback</text>
 
-  <rect x="832" y="112" width="176" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-  <circle cx="856" cy="136" r="14" fill="#fef3c7"/>
-  <text x="856" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">৫</text>
-  <text x="848" y="178" font-size="17" font-weight="700" fill="#0f172a">অ্যাসিংক কিউ</text>
-  <text x="848" y="202" font-size="14" fill="#64748b">producer · worker</text>
-  <text x="848" y="222" font-size="14" fill="#64748b">retry · DLQ</text>
-  <text x="848" y="246" font-size="14" font-weight="600" fill="#059669">idempotency</text>
-
-  <line x1="1012" y1="187" x2="1028" y2="187" stroke="#b45309" stroke-width="3" stroke-linecap="round" marker-end="url(#sd-arrow)"/>
-
-  <rect x="1032" y="112" width="136" height="150" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
-  <circle cx="1056" cy="136" r="14" fill="#fbbf24"/>
-  <text x="1056" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f">৬</text>
-  <text x="1048" y="178" font-size="17" font-weight="700" fill="#ffffff">ক্যাপস্টোন</text>
-  <text x="1048" y="202" font-size="14" fill="#cbd5e1">URL shortener</text>
-  <text x="1048" y="222" font-size="14" fill="#cbd5e1">40k rps</text>
-  <text x="1048" y="246" font-size="14" font-weight="600" fill="#fbbf24">99.99%</text>
+  <!-- 09 Whole Systems -->
+  <rect x="896" y="210" width="272" height="96" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="920" cy="234" r="12" fill="#fbbf24"/>
+  <text x="920" y="239" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f">৯</text>
+  <text x="1156" y="239" text-anchor="end" font-size="14" font-weight="600" fill="#fbbf24">৪ টপিক</text>
+  <text x="908" y="262" font-size="17" font-weight="700" fill="#ffffff">পুরো সিস্টেম</text>
+  <text x="908" y="281" font-size="14" fill="#cbd5e1">HLD · LLD</text>
+  <text x="908" y="299" font-size="14" fill="#cbd5e1">URL · feed · chat</text>
 </svg>

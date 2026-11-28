@@ -174,7 +174,7 @@ Rolling deploy-তে সবসময় drain আর health check একসা�
 
 export const loadBalancingTopic: LearningTopicDefinition = {
   slug: "load-balancing",
-  title: "One Door, Many Servers",
+  title: "Load Balancing",
   titleBn: "এক দরজা, অনেক সার্ভার",
   summary: "লোড ব্যালান্সার, stateless সার্ভিস আর হেলথ চেক দিয়ে এক সার্ভার থেকে অনেক সার্ভারে যাও।",
   concept: loadBalancingConcept,

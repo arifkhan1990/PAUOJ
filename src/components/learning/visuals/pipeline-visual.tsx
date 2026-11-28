@@ -1,7 +1,9 @@
 // Renders the `pipeline` lesson visual: CI jobs lighting up in order, a deploy
-// gate, then the deploy step (or the rollback once deploy fails).
+// gate, then the deploy step (or the rollback once deploy fails). Variants other
+// than `gate`/`rollback` render as a plain ordered chain.
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Fragment } from "react";
 import type { CSSProperties } from "react";
 import type { LessonVisualConfig } from "@/lib/learning/visual-types";
 import { cn } from "@/lib/utils";
@@ -15,11 +17,62 @@ const BOX = "flex w-full flex-col items-center justify-center rounded-md border 
 export function PipelineVisual({ config, compact = false }: VisualProps) {
   const variant = config.data?.variant ?? "gate";
   const rollback = variant === "rollback";
+  const chain = variant !== "gate" && !rollback;
   const labels = config.data?.labels?.length
     ? config.data.labels
     : rollback
       ? ["lint", "test", "build"]
       : DEFAULT_JOBS;
+
+  if (chain) {
+    const stages = labels.slice(0, 5);
+    return (
+      <VisualFrame config={config} compact={compact}>
+        <div className="flex h-full flex-col justify-center gap-3">
+          <div className="grid grid-cols-2 items-stretch gap-1.5 sm:flex sm:justify-center">
+            {stages.map((stage, index) => (
+              <Fragment key={`${stage}-${index}`}>
+                {index > 0 ? (
+                  <ArrowRight
+                    className="hidden size-3.5 shrink-0 self-center text-muted-foreground sm:block"
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <div
+                  className={cn(
+                    BOX,
+                    "lv-glow bg-card",
+                    index === stages.length - 1
+                      ? "border-primary/40 bg-primary/10"
+                      : "border-border",
+                  )}
+                  style={{ animationDelay: `${index * 420}ms` } as CSSProperties}
+                >
+                  <span className="w-full break-words font-mono text-[10px] font-semibold leading-tight text-foreground">
+                    {stage}
+                  </span>
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    {index + 1}/{stages.length}
+                  </span>
+                </div>
+              </Fragment>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-primary" />
+              ধাপগুলো ক্রমে চলে
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-success" />
+              শেষ ধাপেই ফল
+            </span>
+          </div>
+        </div>
+      </VisualFrame>
+    );
+  }
+
   const deployIndex = labels.findIndex((label) => /deploy|prod/i.test(label));
   const splitAt = deployIndex === -1 ? labels.length : deployIndex;
   const before = labels.slice(0, splitAt).slice(0, 4);

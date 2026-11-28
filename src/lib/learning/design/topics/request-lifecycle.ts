@@ -123,7 +123,7 @@ SLO ছাড়া অপ্টিমাইজেশন শুরু করো 
 
 export const requestLifecycleTopic: LearningTopicDefinition = {
   slug: "request-lifecycle",
-  title: "The Request's Journey",
+  title: "How a Request Travels",
   titleBn: "একটা রিকোয়েস্টের পুরো যাত্রা",
   summary:
     "DNS থেকে ডেটাবেস পর্যন্ত একটা রিকোয়েস্টের প্রতিটা hop মেপে latency, throughput আর SLO দিয়ে স্কেলের প্রথম সিদ্ধান্ত নাও।",

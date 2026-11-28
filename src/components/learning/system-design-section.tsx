@@ -36,9 +36,10 @@ export function SystemDesignSection({
             System design, from one server to millions
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Follow নুসরাত at চলো through six production incidents: measure a slow
-            request, balance traffic, cache hot data, split a database, queue slow
-            work and defend a URL-shortener design for a cricket final.
+            Follow নুসরাত at চলো through nine chapters and 41 topics: measure a
+            slow request, balance traffic, cache hot data, split a database,
+            queue slow work, then design a URL shortener, a news feed and a chat
+            system under real constraints.
           </p>
         </div>
         <Badge variant="success" className="self-start lg:self-auto">
@@ -93,10 +94,10 @@ export function SystemDesignSection({
               </span>
               <span>
                 <span className="font-medium text-foreground">
-                  Defend a design drill.
+                  Defend a design.
                 </span>{" "}
-                Two guided drills, one solo drill and a 45-minute capstone
-                checkpoint.
+                Every chapter has a lab; six deep-dive topics add guided and solo
+                drills plus a 45-minute capstone checkpoint.
               </span>
             </li>
           </ol>
@@ -104,9 +105,9 @@ export function SystemDesignSection({
             lang="bn"
             className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground"
           >
-            প্রতিটা টপিকের সাথে একটা অ্যানিমেটেড ভিজ্যুয়াল, আর্কিটেকচার ছবি,
-            কোড আর সাদা কাগজের হিসাব আছে। শেষে ক্রিকেট ফাইনালের চাপে ৪০ হাজার
-            রিডাইরেক্ট/সেকেন্ড সামলানোর ডিজাইন।
+            নয়টি অধ্যায়ে ৪১টি টপিক। প্রতিটা টপিকের সাথে একটা অ্যানিমেটেড
+            ভিজ্যুয়াল, আর্কিটেকচার, কোড আর সাদা কাগজের হিসাব আছে; ছয়টি deep
+            dive-এ judge drill, শেষে তিনটি পুরো সিস্টেম ডিজাইন।
           </p>
         </div>
       </div>
