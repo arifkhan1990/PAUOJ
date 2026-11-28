@@ -156,14 +156,16 @@ async function pageChecks(chrome) {
 }
 
 /**
- * Dev-mode SSR streams in and the layout briefly reports 0×0 for the whole
- * lesson column, which would produce phantom "missing visual"/h1 results.
- * Wait until the page is laid out and the same snapshot repeats twice.
+ * Dev-mode SSR streams in; for a beat the document can show two h1s (render
+ * transition) or a 0×0 lesson column, which would produce phantom failures.
+ * Wait for a stable, laid-out snapshot, but never block the run for long: a
+ * page that is genuinely broken should fail fast.
  */
+const SETTLE_BUDGET_MS = 3_000;
+
 async function waitForSettled(chrome, { expectSystemVisual }) {
-  const deadline = Date.now() + 10_000;
+  const deadline = Date.now() + SETTLE_BUDGET_MS;
   let previous = null;
-  let stable = 0;
   while (Date.now() < deadline) {
     const snap = await chrome.evaluate(`(() => {
       const visuals = [...document.querySelectorAll('figure[data-visual-kind="system"]')]
@@ -177,11 +179,7 @@ async function waitForSettled(chrome, { expectSystemVisual }) {
     })()`);
     const ready = snap.h1 === 1 && snap.bodyHeight > 0 && (!expectSystemVisual || snap.visual);
     const key = JSON.stringify(snap);
-    if (ready && key === previous) {
-      if ((stable += 1) >= 2) return;
-    } else {
-      stable = 0;
-    }
+    if (ready && key === previous) return;
     previous = key;
     await sleep(120);
   }
