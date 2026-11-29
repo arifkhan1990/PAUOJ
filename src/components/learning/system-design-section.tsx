@@ -96,8 +96,9 @@ export function SystemDesignSection({
                 <span className="font-medium text-foreground">
                   Defend a design.
                 </span>{" "}
-                Every chapter has a lab; six deep-dive topics add guided and solo
-                drills plus a 45-minute capstone checkpoint.
+                Every topic has a design practice with a rubric and a lab. The
+                21 code drills stay in the problem archive, and a 45-minute
+                capstone checkpoint remains for the badge.
               </span>
             </li>
           </ol>
@@ -105,9 +106,9 @@ export function SystemDesignSection({
             lang="bn"
             className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground"
           >
-            নয়টি অধ্যায়ে ৪১টি টপিক। প্রতিটা টপিকের সাথে একটা অ্যানিমেটেড
-            ভিজ্যুয়াল, আর্কিটেকচার, কোড আর সাদা কাগজের হিসাব আছে; ছয়টি deep
-            dive-এ judge drill, শেষে তিনটি পুরো সিস্টেম ডিজাইন।
+            নয়টি অধ্যায়ে ৪১টি টপিক। প্রতিটা টপিকে ডিজাইন প্র্যাকটিস,
+            অ্যানিমেটেড ভিজ্যুয়াল, কোড আর ল্যাব আছে; ২১টি কোড ড্রিল
+            problem archive-এ থাকছে, শেষে ক্যাপস্টোন চেকপয়েন্ট।
           </p>
         </div>
       </div>

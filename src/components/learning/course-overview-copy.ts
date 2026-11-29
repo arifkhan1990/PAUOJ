@@ -58,8 +58,8 @@ export function learningSteps(module: LearningModuleView, sql: boolean) {
       },
       {
         icon: Dumbbell,
-        title: "ল্যাব",
-        detail: "নিজের মেশিনে বা কাগজে একটা ছোট পরীক্ষা; ছয়টি deep dive-এ judge drill।",
+        title: "ডিজাইন প্র্যাকটিস",
+        detail: "প্রতিটি টপিকে খোলা ডিজাইন exercise আর rubric; সাথে ছোট ল্যাব।",
       },
       {
         icon: Flag,

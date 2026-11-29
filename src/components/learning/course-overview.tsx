@@ -69,6 +69,7 @@ export function CourseOverview({
   className?: string;
 }) {
   const sql = isSql ?? false;
+  const masterclass = isMasterclassTrack(module.track);
   const guidedCount = module.topics.reduce(
     (total, topic) => total + topic.guided.length,
     0,
@@ -157,8 +158,12 @@ export function CourseOverview({
               <Stat icon={Layers3} label="টপিক" value={`${module.topics.length}টি`} />
               <Stat
                 icon={ListChecks}
-                label="মোট সমস্যা"
-                value={`${guidedCount + practiceCount}টি`}
+                label={masterclass ? "ক্যাপস্টোন" : "মোট সমস্যা"}
+                value={`${
+                  masterclass
+                    ? (checkpoint?.problemCount ?? 0)
+                    : guidedCount + practiceCount
+                }টি`}
               />
               <Stat icon={Flag} label="চেকপয়েন্ট" value={checkpoint ? `${checkpoint.durationMinutes} মিনিট` : "লঞ্চে"} />
             </dl>

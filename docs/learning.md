@@ -15,8 +15,9 @@ path, not only a problem archive. It has four kinds of track:
 3. Two free career-toolkit tracks (Git & GitHub, Docker & CI/CD) that every
    learner can open at any time.
 4. One free system-design masterclass (`system-design`, track 12): nine
-   chapters and 41 topics with animated architecture visuals, code and 21 judge
-   drills on six deep-dive topics.
+   chapters and 41 topics with animated architecture visuals, code and a
+   topic-specific design-practice exercise in every lesson; the 21 code drills
+   remain in the problem archive.
 
 ## How a module works
 
@@ -36,9 +37,10 @@ extra is stored per learner.
 Free career-toolkit (`tools`) tracks use the workshop variant: the concept note is
 a longer story with a hands-on lab, and the topic has two guided drills plus two
 solo drills instead of a tiered easy/medium/hard set. The free system-design
-masterclass (`design`) uses the same workshop shell with two guided and one solo
-drill per topic; the topic page hides empty tiered and extra groups rather than
-showing "in production" placeholders.
+masterclass (`design`) is content-first: every topic has a story, visual, code,
+design practice and lab, but no judge-practice groups. Its 21 code drills stay
+in the problem archive, and the topic page hides empty tiered/extra groups
+rather than showing "in production" placeholders.
 
 ## Sequence and navigation
 
@@ -112,11 +114,13 @@ checkpoint and a module badge. The SQL labs add 23 topics and 136 project
 problems, including the DDL/DML script labs. The two free toolkit tracks add six
 workshop topics and 30 judge-backed drills; each track ends with its own
 45-minute checkpoint and badge. The system-design masterclass adds nine
-chapters and 41 topics; six deep-dive topics carry 21 judge-backed drills (105
-tests), plus a three-problem checkpoint and the Scale Architect badge, while
-every topic has a story, an animated `system` visual, code and a lab. Across the
-non-SQL learning curriculum that is 481 problems and 3,049 test runs; the SQL
-labs add 136 problems. The toolkit labs
+chapters and 41 topics; every topic has a story, an animated visual, code,
+design practice and a lab. Its 21 code drills remain in the public problem
+archive, while the three-problem capstone checkpoint and Scale Architect badge
+stay in the course. Across the
+non-SQL learning curriculum that is 481 seeded problems and 3,049 test runs;
+the course flow references 463 of them after the 18 design topic drills moved to
+the archive (the 3-checkpoint set remains). The SQL labs add 136 problems. The toolkit labs
 are run on the learner's machine, not in the judge.
 
 Module 1 contains five topics:
@@ -307,9 +311,11 @@ Content paths:
 | Module map SVGs | `public/learning/git-github.svg`, `public/learning/docker-cicd.svg` |
 
 The `WORKSHOP` tier requires two guided and at least one solo problem per
-topic; the career-toolkit tracks ship two solo drills and the system-design
-masterclass ships one. The validator holds every topic to the same test,
-editorial and reference-solution rules as the other tracks. Because these
+topic; the career-toolkit tracks ship two solo drills. System-design topics are
+`contentOnly`, so the validator checks their concept, practice and visual
+instead of judge drills; the module's capstone checkpoint is still validated as
+a normal three-problem checkpoint. All judge problems keep the same test,
+editorial and reference-solution rules. Because these
 tracks are free, `requiresPurchase` stays false and `moduleUnlock` bypasses the
 sequential badge gate for `track === "tools"` and `track === "design"`.
 
@@ -336,14 +342,13 @@ ride-sharing startup. The teaching style is incident → diagram → numbers →
 - **08 Shipping** — testing, CI/CD and deployments.
 - **09 Whole Systems** — HLD/LLD, URL shortener, news feed, chat.
 
-Six deep-dive topics (request lifecycle, load balancing, caching, database
-scaling, message queues and URL shortener) carry two guided and one solo drill
-each, plus the 45-minute Scale Architect checkpoint: **21 judge problems / 105
-tests**. The other 35 topics are focused **content-only** lessons (roughly
-2,600–3,500 Bangla characters) with the same five sections, a table, a code
-example, a hands-on lab, a cheat sheet and a production note; their animated
-`system` visual is the architecture diagram. The chapter map lives in
-`src/lib/learning/design/chapters.ts`.
+Every topic has a **design-practice exercise** with 2–4 open tasks and a rubric
+(estimation, trade-off, API/schema, failure analysis or migration), plus the
+standard five sections, a table, code, a lab, a cheat sheet and a production
+note. These are not judge submissions; the 21 code drills (18 topic drills + 3
+checkpoint) remain available in the public problem archive but are no longer
+shown as course practice. The 45-minute Scale Architect capstone checkpoint and
+badge remain. The chapter map lives in `src/lib/learning/design/chapters.ts`.
 
 Content paths:
 

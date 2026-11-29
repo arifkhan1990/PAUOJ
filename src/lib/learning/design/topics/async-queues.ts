@@ -147,7 +147,8 @@ export const asyncQueuesTopic: LearningTopicDefinition = {
   summary:
     "কিউ, ওয়ার্কার, রিট্রাই আর idempotency দিয়ে ধীর কাজ রিকোয়েস্টের বাইরে নাও—আর কিছু হারিও না।",
   concept: asyncQueuesConcept,
-  guidedProblemSlugs: ["learn-sd-retry-backoff", "learn-sd-idempotency"],
+  contentOnly: true,
+  guidedProblemSlugs: [],
   practiceProblemSlugs: { easy: [], medium: [], hard: [] },
-  extraProblemSlugs: ["learn-sd-queue-workers"],
+  extraProblemSlugs: [],
 };

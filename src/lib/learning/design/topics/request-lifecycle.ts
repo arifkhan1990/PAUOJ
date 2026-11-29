@@ -128,10 +128,8 @@ export const requestLifecycleTopic: LearningTopicDefinition = {
   summary:
     "DNS থেকে ডেটাবেস পর্যন্ত একটা রিকোয়েস্টের প্রতিটা hop মেপে latency, throughput আর SLO দিয়ে স্কেলের প্রথম সিদ্ধান্ত নাও।",
   concept: requestLifecycleConcept,
-  guidedProblemSlugs: [
-    "learn-sd-latency-budget",
-    "learn-sd-napkin-math",
-  ],
+  contentOnly: true,
+  guidedProblemSlugs: [],
   practiceProblemSlugs: { easy: [], medium: [], hard: [] },
-  extraProblemSlugs: ["learn-sd-availability-math"],
+  extraProblemSlugs: [],
 };

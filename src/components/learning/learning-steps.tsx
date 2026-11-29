@@ -63,13 +63,13 @@ const DESIGN_STEPS: readonly Step[] = [
     icon: Compass,
   },
   {
-    label: "Lab",
-    hint: "Try it locally or on paper",
+    label: "Design practice",
+    hint: "Open exercise with a rubric",
     icon: Rocket,
   },
   {
-    label: "Capstone drills",
-    hint: "Six deep dives · 21 judge drills",
+    label: "Lab",
+    hint: "Try it locally or on paper",
     icon: Shapes,
   },
   {

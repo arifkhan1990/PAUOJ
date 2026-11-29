@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ContentInProduction } from "@/components/learning/content-in-production";
+import { DesignPracticeCard } from "@/components/learning/design-practice-card";
 import { LearningLocked } from "@/components/learning/learning-locked";
 import { LearningSection } from "@/components/learning/learning-section";
 import { LessonPager } from "@/components/learning/lesson-pager";
@@ -25,40 +26,14 @@ import { getLearningModule as getLearningModuleDefinition } from "@/lib/learning
 import { purchasePriceBdt } from "@/lib/learning/payments";
 import { isMasterclassTrack, isWorkshopTrack } from "@/lib/learning/types";
 import { getLessonVisual } from "@/lib/learning/visuals";
-import {
-  extractMarkdownHeadings,
-  type LessonOutlineHeading,
-} from "@/lib/learning/lesson-outline";
+import { getDesignPractice } from "@/lib/learning/design/practice";
+import { LEVELS, conceptChildren } from "@/lib/learning/concept-outline";
+import { extractMarkdownHeadings } from "@/lib/learning/lesson-outline";
 import { getCurrentUser } from "@/server/auth/session";
 import { getLearningTopic } from "@/server/services/learning";
 import { getLessonSocial } from "@/server/services/lesson-discussions";
 
 export const dynamic = "force-dynamic";
-
-const LEVELS = [
-  { key: "easy", label: "Easy" },
-  { key: "medium", label: "Medium" },
-  { key: "hard", label: "Hard" },
-] as const;
-
-/** Nests `###` under the preceding `##` so the concept note reads as a submenu. */
-function conceptChildren(headings: LessonOutlineHeading[]): LessonTocItem[] {
-  const items: LessonTocItem[] = [];
-  for (const heading of headings) {
-    const item: LessonTocItem = { id: heading.id, label: heading.label };
-    if (heading.level === 3 && items.length > 0) {
-      const parent = items[items.length - 1];
-      parent.children = [...(parent.children ?? []), item];
-      continue;
-    }
-    items.push(heading.level === 2 ? { ...item, children: [] } : item);
-  }
-  return items.map((item) =>
-    item.children && item.children.length > 0
-      ? item
-      : { id: item.id, label: item.label },
-  );
-}
 
 export async function generateMetadata({
   params,
@@ -141,10 +116,13 @@ export default async function LearningTopicPage({
   const isDesign = isMasterclassTrack(definition.track);
   const isSql = definition.track === "sql";
   const visual = getLessonVisual(moduleSlug, topicSlug);
+  const designPractice =
+    definition.track === "design" ? getDesignPractice(topicSlug) : null;
   const labels = isTools
     ? {
         concept: "Story & concept",
         visual: "Visual story",
+        practice: "Design practice",
         guided: isDesign ? "Guided design drills" : "Guided drills",
         tiered: "Tiered practice",
         extra: isDesign ? "Solo design drills" : "Solo drills",
@@ -152,6 +130,7 @@ export default async function LearningTopicPage({
     : {
         concept: "Concept note",
         visual: "Visual explainer",
+        practice: "Design practice",
         guided: "Guided practice",
         tiered: "Tiered practice",
         extra: "Extra practice",
@@ -166,6 +145,7 @@ export default async function LearningTopicPage({
   const sectionOrder = [
     "concept",
     ...(visual ? ["visual"] : []),
+    ...(designPractice ? ["practice"] : []),
     ...(showGuided ? ["guided"] : []),
     ...(hasTiered ? ["tiered"] : []),
     ...(hasExtra ? ["extra"] : []),
@@ -181,6 +161,9 @@ export default async function LearningTopicPage({
       ...(conceptOutline.length > 0 ? { children: conceptOutline } : {}),
     },
     ...(visual ? [{ id: "visual", label: labels.visual }] : []),
+    ...(designPractice
+      ? [{ id: "practice", label: labels.practice }]
+      : []),
     ...(showGuided ? [{ id: "guided", label: labels.guided }] : []),
     ...(hasTiered
       ? [
@@ -289,6 +272,17 @@ export default async function LearningTopicPage({
                 description="See the mental model first — the animation and the steps below it say the same thing."
               >
                 <LessonVisual config={visual} />
+              </LearningSection>
+            ) : null}
+
+            {designPractice ? (
+              <LearningSection
+                step={stepOf("practice")}
+                id="practice"
+                title={labels.practice}
+                description="Write a short design on paper or in a note, then compare it with the rubric. This is not a judge submission."
+              >
+                <DesignPracticeCard practice={designPractice} />
               </LearningSection>
             ) : null}
 

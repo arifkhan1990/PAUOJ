@@ -172,7 +172,8 @@ export const capstoneUrlShortenerTopic: LearningTopicDefinition = {
   summary:
     "ক্রিকেট ফাইনালের চাপে চলো Short-এর পুরো ডিজাইন: base62, ক্যাশ, শার্ডিং, রেট লিমিট আর failure drill।",
   concept: capstoneConcept,
-  guidedProblemSlugs: ["learn-sd-base62", "learn-sd-shortener"],
+  contentOnly: true,
+  guidedProblemSlugs: [],
   practiceProblemSlugs: { easy: [], medium: [], hard: [] },
-  extraProblemSlugs: ["learn-sd-hot-urls"],
+  extraProblemSlugs: [],
 };

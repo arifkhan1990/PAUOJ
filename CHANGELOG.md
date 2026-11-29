@@ -113,8 +113,10 @@ All notable changes to PAU OJ are documented here. The format follows
   scaling, data/storage, communication, reliability, architecture, security and
   shipping to URL-shortener, news-feed and chat designs. It adds a new animated
   `system` visual with role/tier architecture diagrams, a nine-chapter map, six
-  static deep-dive SVGs, labs, 21 judge drills on six deep-dive topics and a
-  45-minute three-problem checkpoint with the Scale Architect badge. The track
+  static deep-dive SVGs, labs, a topic-specific design-practice exercise with a
+  rubric in every lesson, and a 45-minute three-problem capstone checkpoint with
+  the Scale Architect badge. The 21 code drills remain in the problem archive
+  but are not shown as course practice. The track
   is free, has no sequential lock, and its lessons follow নুসরাত at the fictional
   Dhaka ride-sharing startup চলো.
 - `/health` now reports `network: { somaxconn, tcpMaxSynBacklog }` from the

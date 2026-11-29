@@ -221,7 +221,7 @@ export default async function LearningModulePage({
             !isLive
               ? "The published outline — concept notes and problem sets are being authored."
               : isDesign
-                ? "Nine chapters, 41 topics. Every topic has a production story, animated visual, code and a lab; the six deep-dive topics add 21 judge drills."
+                ? "Nine chapters, 41 topics. Every topic has a production story, animated visual, code, design practice and a lab; the 21 code drills stay in the problem archive, and the capstone checkpoint remains."
                 : isTools
                   ? "Work through them in order — each topic starts with a story, then guided drills and solo drills."
                   : "Work through them in order — each topic has a concept note, guided problems and tiered practice."

@@ -56,8 +56,9 @@ progress. `PAU-OJ-Design/` is the design reference; this is the working judge.
   Masterclass** follows নুসরাত at a Dhaka ride-sharing startup through **nine chapters and 41
   topics** — foundations, scaling, data/storage, communication, reliability, architecture,
   security, shipping and whole-system designs (URL shortener, news feed, chat) — with animated
-  architecture visuals, a chapter map, code, labs, 21 judge drills on six deep-dive topics and a
-  three-problem capstone checkpoint. Every topic also opens a
+  architecture visuals, a chapter map, code, labs, a topic-specific design-practice exercise
+  with a rubric in every lesson, and a three-problem capstone checkpoint. The 21 code drills
+  remain available in the problem archive but are no longer course practice. Every topic also opens a
   **visual explainer** — a small animated SVG/CSS diagram that shows the mental model before the
   text, with a visible step list and a reduced-motion fallback.
 - **Study plans and daily practice** — sectioned, level-tagged plans with estimated duration,
@@ -455,8 +456,9 @@ Runbook: [deploy/README.md](deploy/README.md). Guide: [docs/deployment.md](docs/
   career-toolkit modules add three workshop topics each, with two guided and two solo drills per
   topic and a three-problem checkpoint; their lessons are story-driven and their terminal labs
   run on the learner's own machine, not inside the judge. The free **System Design Masterclass**
-  adds nine chapters and 41 topics; six deep-dive topics carry two guided and one solo drill each,
-  21 judge problems and a capstone checkpoint, while every topic has a story, visual, code and lab.
+  adds nine chapters and 41 topics; every topic has a story, visual, code, design practice and
+  lab. The 21 code drills are archived in the problem list, not shown as course practice; the
+  three-problem capstone checkpoint and badge remain.
   The SQL tracks share
   `/learn/sql/project`, an industry-project dossier with seven squads, 23 work
   tickets, a 19-table data dictionary, metric definitions, a handover checklist

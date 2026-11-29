@@ -85,8 +85,11 @@ function TrackMeta({ module }: { module: LearningModuleView }) {
     { icon: Layers3, term: "Topics", value: `${module.topics.length} topics` },
     {
       icon: FileCode2,
-      term: "Problems",
-      value: `${module.progress.total} problems`,
+      term: module.progress.total > 0 ? "Problems" : "Course",
+      value:
+        module.progress.total > 0
+          ? `${module.progress.total} problems`
+          : "Story + design practice",
     },
   ];
 
@@ -115,6 +118,21 @@ function ProgressPanel({ module }: { module: LearningModuleView }) {
         </p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
           Progress starts tracking when this track goes live.
+        </p>
+      </div>
+    );
+  }
+
+  if (module.progress.total === 0) {
+    return (
+      <div className="rounded-xl border border-border bg-background/70 p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          Course format
+        </p>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          {module.topics.length} topics · story, visual, code, design practice
+          and a lab in each. The capstone checkpoint is a separate timed
+          assessment.
         </p>
       </div>
     );

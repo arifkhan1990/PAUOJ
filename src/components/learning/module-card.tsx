@@ -226,6 +226,11 @@ export function ModuleCard({
                 <Clock3 className="size-3.5 shrink-0" aria-hidden="true" />
                 Roadmap · content in production
               </p>
+            ) : module.progress.total === 0 ? (
+              <p className="flex items-center gap-2 rounded-md border border-border bg-muted/30 px-2.5 py-2 text-[11px] text-muted-foreground">
+                <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
+                Story-first course · design practice in every topic
+              </p>
             ) : (
               <LearningProgressBar
                 solved={module.progress.solved}

@@ -57,7 +57,7 @@ function TopicProgress({
   if (topic.contentOnly) {
     return (
       <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-        Story · animated visual · code · lab
+        Story · visual · design practice · lab
       </p>
     );
   }

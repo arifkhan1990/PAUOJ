@@ -150,7 +150,8 @@ export const cachingTopic: LearningTopicDefinition = {
   summary:
     "ক্যাশ-অ্যাসাইড, TTL, ইনভ্যালিডেশন আর CDN দিয়ে বারবার আসা প্রশ্নের উত্তর কাছে রাখো।",
   concept: cachingConcept,
-  guidedProblemSlugs: ["learn-sd-lru-cache", "learn-sd-cache-ttl"],
+  contentOnly: true,
+  guidedProblemSlugs: [],
   practiceProblemSlugs: { easy: [], medium: [], hard: [] },
-  extraProblemSlugs: ["learn-sd-cdn-hit-rate"],
+  extraProblemSlugs: [],
 };

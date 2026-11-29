@@ -178,10 +178,8 @@ export const loadBalancingTopic: LearningTopicDefinition = {
   titleBn: "এক দরজা, অনেক সার্ভার",
   summary: "লোড ব্যালান্সার, stateless সার্ভিস আর হেলথ চেক দিয়ে এক সার্ভার থেকে অনেক সার্ভারে যাও।",
   concept: loadBalancingConcept,
-  guidedProblemSlugs: [
-    "learn-sd-weighted-round-robin",
-    "learn-sd-least-connections",
-  ],
+  contentOnly: true,
+  guidedProblemSlugs: [],
   practiceProblemSlugs: { easy: [], medium: [], hard: [] },
-  extraProblemSlugs: ["learn-sd-token-bucket"],
+  extraProblemSlugs: [],
 };

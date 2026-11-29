@@ -148,7 +148,7 @@ export function LessonHeader({
                 ? `${topic.progress.total} ${
                     topic.progress.total === 1 ? "problem" : "problems"
                   }`
-                : "Story · visual · lab"}
+                : "Story · visual · design practice"}
             </span>
           </div>
         </div>

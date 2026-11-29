@@ -149,10 +149,8 @@ export const databaseScalingTopic: LearningTopicDefinition = {
   summary:
     "রেপ্লিকা, শার্ডিং আর consistent hashing দিয়ে ডেটা আর রাইট বাড়াও—consistency-র দাম জেনে।",
   concept: databaseScalingConcept,
-  guidedProblemSlugs: [
-    "learn-sd-consistent-hashing",
-    "learn-sd-replica-lag",
-  ],
+  contentOnly: true,
+  guidedProblemSlugs: [],
   practiceProblemSlugs: { easy: [], medium: [], hard: [] },
-  extraProblemSlugs: ["learn-sd-shard-rebalance"],
+  extraProblemSlugs: [],
 };
